@@ -474,91 +474,7 @@ function renderDue(){
   renderLong(v);
   renderTasks();
 }
-dueInput.addEventListener('change', ()=>{ 
-// カレンダー
-let calCursor = new Date(); calCursor.setDate(1);
-function calEvents(){
-  if(!dueInput.value) return [];
-  const due = new Date(dueInput.value+'T00:00:00');
-  const ev = [{d:due, t:'出産予定日', cls:'due'}];
-  for(const t of TASKS){ if(t.days!==undefined){ const d=new Date(due); d.setDate(d.getDate()+t.days); ev.push({d, t:t.t}); } }
-  const one = new Date(due); one.setFullYear(one.getFullYear()+1); ev.push({d:one, t:'1歳の誕生日'});
-  return ev;
-}
-function renderCal(){
-  const y=calCursor.getFullYear(), m=calCursor.getMonth();
-  document.getElementById('calTitle').textContent = y+'年'+(m+1)+'月';
-  const first=new Date(y,m,1), start=new Date(y,m,1-first.getDay());
-  const today=new Date(); today.setHours(0,0,0,0);
-  const evs=calEvents();
-  let html=['日','月','火','水','木','金','土'].map(d=>`<div class="dow">${d}</div>`).join('');
-  for(let i=0;i<42;i++){
-    const d=new Date(start); d.setDate(start.getDate()+i);
-    const dayEvs=evs.filter(e=>e.d.getFullYear()===d.getFullYear()&&e.d.getMonth()===d.getMonth()&&e.d.getDate()===d.getDate());
-    html+=`<div class="day${d.getMonth()!==m?' out':''}${d.getTime()===today.getTime()?' today':''}">${d.getDate()}${dayEvs.map(e=>`<span class="ev ${e.cls||''}">${e.t}</span>`).join('')}</div>`;
-  }
-  document.getElementById('calGrid').innerHTML=html;
-}
-document.getElementById('calPrev').addEventListener('click',()=>{calCursor.setMonth(calCursor.getMonth()-1);renderCal();});
-document.getElementById('calNext').addEventListener('click',()=>{calCursor.setMonth(calCursor.getMonth()+1);renderCal();});
-document.getElementById('icsBtn').addEventListener('click',()=>{
-  const evs=calEvents(); if(!evs.length){ alert('先に出産予定日を入れて'); return; }
-  const fmt=d=>d.toISOString().slice(0,10).replace(/-/g,'');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sumida-teate//JA',
-    ...evs.flatMap((e,i)=>['BEGIN:VEVENT','UID:teate-'+i+'@sumida-teate','DTSTART;VALUE=DATE:'+fmt(e.d),'SUMMARY:'+e.t,'END:VEVENT']),
-    'END:VCALENDAR'].join('\r\n');
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-  a.download='teate.ics'; a.click(); URL.revokeObjectURL(a.href);
-});
-
-// もらったお金
-function renderMoney(){
-  const items = PROGRAMS.filter(p=>p.once>0);
-  const got = items.filter(p=>done[p.name]).reduce((a,p)=>a+p.once,0);
-  const total = items.reduce((a,p)=>a+p.once,0);
-  document.getElementById('moneyGot').textContent = yen(got);
-  document.getElementById('moneyLeft').textContent = 'あと ' + yen(total-got) + '（一時金・クーポン合計 ' + yen(total) + '）';
-  document.getElementById('moneyRows').innerHTML = items.map(p=>
-    `<div class="row" style="${done[p.name]?'':'opacity:.55'}"><b>${done[p.name]?'済':'未'}</b><span>${p.name}</span><span class="r">${yen(p.once)}</span></div>`).join('');
-}
-// 健診・予防接種（予定日から計算）
-const HEALTH = [
-  {m:0, t:'出生直後', p:'B型肝炎（任意）・ビタミンK'},
-  {m:1, t:'1か月健診', p:'産院で受診'},
-  {m:2, t:'生後2か月', p:'5種混合・肺炎球菌・B型肝炎・ロタウイルスの1回目'},
-  {m:3, t:'3〜4か月健診', p:'区の健診。予防接種2回目ごろ'},
-  {m:5, t:'生後5〜6か月', p:'BCG（5〜8か月が標準）'},
-  {m:6, t:'6〜7か月健診', p:'区の健診'},
-  {m:9, t:'9〜10か月健診', p:'区の健診'},
-  {m:12, t:'1歳', p:'麻しん風しん・水痘・おたふく（任意）・肺炎球菌追加'},
-  {m:18, t:'1歳6か月健診', p:'区の健診。5種混合の追加接種もこの頃'},
-  {m:36, t:'3歳児健診', p:'区の健診。日本脳炎は3歳から'},
-];
-function renderHealth(){
-  const due = dueInput.value ? new Date(dueInput.value+'T00:00:00') : null;
-  document.getElementById('healthRows').innerHTML = HEALTH.map(h=>{
-    let when = h.t;
-    if(due){ const d=new Date(due); d.setMonth(d.getMonth()+h.m);
-      when = d.toLocaleDateString('ja-JP',{year:'numeric',month:'numeric'}) + 'ごろ'; }
-    return `<div class="row"><b>${h.t}</b><span>${h.p}</span><span class="r">${when}</span></div>`;
-  }).join('');
-}
-// 連絡先（端末内保存）
-const CONTACTS = [['hospital','産院'],['hospitalTel','産院の電話'],['ward','区役所・保健センター'],['wardTel','その電話'],['company','会社の窓口'],['emergency','緊急連絡先']];
-document.getElementById('contactGrid').innerHTML = CONTACTS.map(([id,label])=>
-  `<label>${label}<input id="c-${id}" value="${(store.get('contact',{})[id]||'').replace(/"/g,'&quot;')}"></label>`).join('');
-document.getElementById('contactGrid').addEventListener('input', e=>{
-  const c = store.get('contact',{}); c[e.target.id.slice(2)] = e.target.value; store.set('contact', c);
-});
-// 入院バッグ
-const BAG = ['母子手帳','保険証・診察券','入院申込書・同意書','パジャマ（前開き）','産褥ショーツ','授乳ブラ','ナプキン（夜用）','タオル・バスタオル','洗面用具・歯ブラシ','スリッパ','飲み物・ストローキャップ','軽食・ゼリー飲料','スマホ充電器','退院時の服（母）','退院時の服（子）','おくるみ','現金・カード'];
-function renderBag(){
-  document.getElementById('bagList').innerHTML = BAG.map((t,i)=>
-    `<div class="task ${done['bag'+i]?'done':''}"><input type="checkbox" data-check="bag${i}" ${done['bag'+i]?'checked':''}><div class="t">${t}</div></div>`).join('');
-  document.getElementById('bagProgress').textContent = BAG.filter((_,i)=>done['bag'+i]).length + ' / ' + BAG.length;
-}
-renderDue(); renderNext(); renderCal(); renderMoney(); renderHealth(); renderBag(); });
+dueInput.addEventListener('change', ()=>{ renderDue(); renderNext(); renderCal(); renderHealth(); });
 
 function renderTasks(){
   const v = dueInput.value;
@@ -644,7 +560,91 @@ if(location.hash.startsWith('#s=')){
   }catch(e){}
 }
 
-renderDue(); renderNext();
+// カレンダー
+let calCursor = new Date(); calCursor.setDate(1);
+function calEvents(){
+  if(!dueInput.value) return [];
+  const due = new Date(dueInput.value+'T00:00:00');
+  const ev = [{d:due, t:'出産予定日', cls:'due'}];
+  for(const t of TASKS){ if(t.days!==undefined){ const d=new Date(due); d.setDate(d.getDate()+t.days); ev.push({d, t:t.t}); } }
+  const one = new Date(due); one.setFullYear(one.getFullYear()+1); ev.push({d:one, t:'1歳の誕生日'});
+  return ev;
+}
+function renderCal(){
+  const y=calCursor.getFullYear(), m=calCursor.getMonth();
+  document.getElementById('calTitle').textContent = y+'年'+(m+1)+'月';
+  const first=new Date(y,m,1), start=new Date(y,m,1-first.getDay());
+  const today=new Date(); today.setHours(0,0,0,0);
+  const evs=calEvents();
+  let html=['日','月','火','水','木','金','土'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<42;i++){
+    const d=new Date(start); d.setDate(start.getDate()+i);
+    const dayEvs=evs.filter(e=>e.d.getFullYear()===d.getFullYear()&&e.d.getMonth()===d.getMonth()&&e.d.getDate()===d.getDate());
+    html+=`<div class="day${d.getMonth()!==m?' out':''}${d.getTime()===today.getTime()?' today':''}">${d.getDate()}${dayEvs.map(e=>`<span class="ev ${e.cls||''}">${e.t}</span>`).join('')}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML=html;
+}
+document.getElementById('calPrev').addEventListener('click',()=>{calCursor.setMonth(calCursor.getMonth()-1);renderCal();});
+document.getElementById('calNext').addEventListener('click',()=>{calCursor.setMonth(calCursor.getMonth()+1);renderCal();});
+document.getElementById('icsBtn').addEventListener('click',()=>{
+  const evs=calEvents(); if(!evs.length){ alert('先に出産予定日を入れて'); return; }
+  const fmt=d=>d.toISOString().slice(0,10).replace(/-/g,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sumida-teate//JA',
+    ...evs.flatMap((e,i)=>['BEGIN:VEVENT','UID:teate-'+i+'@sumida-teate','DTSTART;VALUE=DATE:'+fmt(e.d),'SUMMARY:'+e.t,'END:VEVENT']),
+    'END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download='teate.ics'; a.click(); URL.revokeObjectURL(a.href);
+});
+
+// もらったお金
+function renderMoney(){
+  const items = PROGRAMS.filter(p=>p.once>0);
+  const got = items.filter(p=>done[p.name]).reduce((a,p)=>a+p.once,0);
+  const total = items.reduce((a,p)=>a+p.once,0);
+  document.getElementById('moneyGot').textContent = yen(got);
+  document.getElementById('moneyLeft').textContent = 'あと ' + yen(total-got) + '（一時金・クーポン合計 ' + yen(total) + '）';
+  document.getElementById('moneyRows').innerHTML = items.map(p=>
+    `<div class="row" style="${done[p.name]?'':'opacity:.55'}"><b>${done[p.name]?'済':'未'}</b><span>${p.name}</span><span class="r">${yen(p.once)}</span></div>`).join('');
+}
+// 健診・予防接種（予定日から計算）
+const HEALTH = [
+  {m:0, t:'出生直後', p:'B型肝炎（任意）・ビタミンK'},
+  {m:1, t:'1か月健診', p:'産院で受診'},
+  {m:2, t:'生後2か月', p:'5種混合・肺炎球菌・B型肝炎・ロタウイルスの1回目'},
+  {m:3, t:'3〜4か月健診', p:'区の健診。予防接種2回目ごろ'},
+  {m:5, t:'生後5〜6か月', p:'BCG（5〜8か月が標準）'},
+  {m:6, t:'6〜7か月健診', p:'区の健診'},
+  {m:9, t:'9〜10か月健診', p:'区の健診'},
+  {m:12, t:'1歳', p:'麻しん風しん・水痘・おたふく（任意）・肺炎球菌追加'},
+  {m:18, t:'1歳6か月健診', p:'区の健診。5種混合の追加接種もこの頃'},
+  {m:36, t:'3歳児健診', p:'区の健診。日本脳炎は3歳から'},
+];
+function renderHealth(){
+  const due = dueInput.value ? new Date(dueInput.value+'T00:00:00') : null;
+  document.getElementById('healthRows').innerHTML = HEALTH.map(h=>{
+    let when = h.t;
+    if(due){ const d=new Date(due); d.setMonth(d.getMonth()+h.m);
+      when = d.toLocaleDateString('ja-JP',{year:'numeric',month:'numeric'}) + 'ごろ'; }
+    return `<div class="row"><b>${h.t}</b><span>${h.p}</span><span class="r">${when}</span></div>`;
+  }).join('');
+}
+// 連絡先（端末内保存）
+const CONTACTS = [['hospital','産院'],['hospitalTel','産院の電話'],['ward','区役所・保健センター'],['wardTel','その電話'],['company','会社の窓口'],['emergency','緊急連絡先']];
+document.getElementById('contactGrid').innerHTML = CONTACTS.map(([id,label])=>
+  `<label>${label}<input id="c-${id}" value="${(store.get('contact',{})[id]||'').replace(/"/g,'&quot;')}"></label>`).join('');
+document.getElementById('contactGrid').addEventListener('input', e=>{
+  const c = store.get('contact',{}); c[e.target.id.slice(2)] = e.target.value; store.set('contact', c);
+});
+// 入院バッグ
+const BAG = ['母子手帳','保険証・診察券','入院申込書・同意書','パジャマ（前開き）','産褥ショーツ','授乳ブラ','ナプキン（夜用）','タオル・バスタオル','洗面用具・歯ブラシ','スリッパ','飲み物・ストローキャップ','軽食・ゼリー飲料','スマホ充電器','退院時の服（母）','退院時の服（子）','おくるみ','現金・カード'];
+function renderBag(){
+  document.getElementById('bagList').innerHTML = BAG.map((t,i)=>
+    `<div class="task ${done['bag'+i]?'done':''}"><input type="checkbox" data-check="bag${i}" ${done['bag'+i]?'checked':''}><div class="t">${t}</div></div>`).join('');
+  document.getElementById('bagProgress').textContent = BAG.filter((_,i)=>done['bag'+i]).length + ' / ' + BAG.length;
+}
+
+renderDue(); renderNext(); renderCal(); renderMoney(); renderHealth(); renderBag();
 renderLeave();
 
 fetch('news.json').then(r=>r.json()).then(d=>{
