@@ -1,8 +1,9 @@
 // 育児・給付金関連ニュースを集めて news.json を更新する（GitHub Actionsで毎朝実行）
 import { writeFileSync } from 'node:fs';
 
-const QUERIES = ['育児 給付金', '子育て支援 制度', '墨田区 子育て', '東京都 子育て支援', '児童手当 育児休業給付'];
-const KEYWORDS = ['育児','子育て','給付','手当','保育','妊娠','出産','児童','こども','子ども','育休','産休'];
+const QUERIES = ['育児 給付金', '子育て支援 制度', '墨田区 子育て', '東京都 子育て支援', '児童手当 育児休業給付', 'こどもNISA', '子育て お金 教育費', '学資保険 子ども 投資'];
+const EXCLUDE = ['キャンペーン','販売会社情報','ステッカー','進呈','プレゼント','口座開設で'];
+const KEYWORDS = ['育児','子育て','給付','手当','保育','妊娠','出産','児童','こども','子ども','育休','産休','NISA','教育費','学資','貯蓄','投資'];
 
 const decode = s => s.replace(/<!\[CDATA\[|\]\]>/g,'')
   .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
@@ -48,6 +49,7 @@ for (const it of all.sort((a,b)=>(b.date||'').localeCompare(a.date||''))){
   const key = it.title.replace(/\s+/g,'');
   if (seen.has(key)) continue;
   if (!KEYWORDS.some(k => it.title.includes(k))) continue;
+  if (EXCLUDE.some(k => it.title.includes(k))) continue;
   seen.add(key); items.push(it);
   if (items.length >= 20) break;
 }
