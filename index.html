@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>すみだ てあて帖</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4d3a">
 <meta name="description" content="墨田区で使える妊娠・出産・子育ての制度まとめ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
@@ -121,6 +125,13 @@ main.page{margin-left:216px;padding:28px 28px 70px 6px;max-width:980px}
 .news a::before{content:"";position:absolute;left:-9px;top:26px;border:6px solid transparent;border-right:12px solid #fff;border-left:0}
 .news .t{font-weight:900;font-size:15.5px;line-height:1.55}
 .news .m{font-size:12.5px;color:var(--sub);font-weight:700;margin-top:6px}
+
+.next{display:grid;gap:10px;margin:18px 0 4px}
+.next:empty{display:none}
+.next .n{background:#fff;border-radius:22px;padding:14px 20px;display:flex;gap:14px;align-items:baseline}
+.next .n b{color:#c0392b;flex:none}
+.next .n span{font-weight:900}
+#shareBtn{font:inherit;font-weight:900;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer}
 footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px}
 
 @media(max-width:860px){
@@ -159,6 +170,7 @@ footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px
       <input type="date" id="due">
       <div class="count"><b id="countMain">—</b><small id="countSub">予定日を入れると逆算します</small></div>
     </div>
+    <div class="next" id="nextBox"></div>
     <div class="sums">
       <div class="sum"><small>妊娠〜1歳の一時金・クーポン</small><b id="sumOnce">—</b></div>
       <div class="sum"><small>18歳年度末までの手当</small><b id="sumLong">—</b></div>
@@ -205,7 +217,7 @@ footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px
     <div class="news" id="newsList"></div>
   </section>
 
-  <footer><p>金額・条件は各項目の公式リンクで最終確認を。</p></footer>
+  <footer><p>金額・条件は各項目の公式リンクで最終確認を。</p><p><button id="shareBtn" type="button">状態を共有するリンクをコピー</button></p></footer>
 </main>
 
 <script>
@@ -230,7 +242,7 @@ const PROGRAMS = [
   body:'一般健診14回、超音波検査4回、子宮頸がん検診1回の受診票。都内の医療機関で使え、健診費用の一部が公費負担になる。',
   when:'妊娠届出のときに交付', where:'すみだ保健子育て総合センター等', url:'https://www.city.sumida.lg.jp/wkg/reiki_int/reiki_honbun/g108RG00001496.html'},
  {stage:'ninshin', who:'ku', name:'ゆりかご・すみだ面接＋育児パッケージ', amount:'2万円分', sub:'こども商品券', once:20000,
-  body:'保健師等との妊婦面接を受けると、こども商品券の育児パッケージがもらえる。令和8年度は2万円（前年度まで1万円）。受け取り済みか要確認。',
+  body:'保健師等との妊婦面接を受けると、こども商品券の育児パッケージがもらえる。令和8年度は2万円（前年度まで1万円）。',
   when:'妊娠届出後、早めに', where:'すみだ保健子育て総合センター', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
  {stage:'ninshin', who:'kuni', name:'妊婦のための支援給付（1回目）', amount:'5万円', sub:'現金orクーポン', once:50000,
   body:'妊娠届を出し、ゆりかご面接を受けた妊婦に5万円。現金か電子クーポンを選べる。',
@@ -270,9 +282,9 @@ const PROGRAMS = [
  {stage:'zero', who:'ku', name:'ファミリー・アテンダント事業', amount:'最大2.1万円分', sub:'月1回訪問', once:21000,
   body:'生後5〜11か月に月1回、見守り支援員が訪問し、育児支援品に使える電子チケット3,000円分がもらえる（最大7回）。対象世帯へ区から通知。',
   when:'生後5か月ごろから', where:'墨田区（通知が届く）', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
- {stage:'zero', who:'ku', name:'ベビーシッター利用支援（一時預かり）', amount:'年144時間', sub:'要確認', once:0,
-  body:'認定事業者のベビーシッター利用料を補助。日中2,500円/時、夜間3,500円/時、年度144時間までとされる。対象事業者と申請方法は公式で要確認。',
-  when:'利用前に事業者確認', where:'墨田区', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ {stage:'zero', who:'ku', name:'ベビーシッター利用支援（一時預かり）', amount:'年144時間', sub:'小学3年生まで', once:0,
+  body:'東京都認定事業者と直接契約して利用し、後から区へ申請すると戻る。日中（7〜22時）2,500円/時、夜間3,500円/時、子ども1人あたり年度144時間まで。契約時に「東京都のベビーシッター利用支援事業を使いたい」と伝えて要件証明書をもらう。申請締切は毎月15日（電子申請・郵送）。',
+  when:'申請は毎月15日締切', where:'墨田区（委託先パソナライフケア）', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
  // 1〜2歳
  {stage:'ichi', who:'ku', name:'バースデーサポート', amount:'6万円分', sub:'第1子・1歳', once:60000,
   body:'1歳の誕生日に墨田区に住民登録がある家庭へ、子育てアンケート回答で電子クーポン。第1子6万円分、第2子7万円分、第3子以降8万円分。',
@@ -398,7 +410,7 @@ function renderDue(){
   renderLong(v);
   renderTasks();
 }
-dueInput.addEventListener('change', renderDue);
+dueInput.addEventListener('change', ()=>{ renderDue(); renderNext(); });
 
 function renderTasks(){
   const v = dueInput.value;
@@ -454,14 +466,44 @@ function renderLeave(){
     + (bothLong ? '<div class="row"><span>出生後休業支援給付金</span><b>両親とも対象（28日分×13%を含む）</b></div>'
                 : '<div class="row"><span>出生後休業支援給付金</span><b>両親とも14日以上休むと対象</b></div>');
 }
-renderDue();
+
+// 次の期限3件
+function renderNext(){
+  const due = dueInput.value ? new Date(dueInput.value+'T00:00:00') : null;
+  const box = document.getElementById('nextBox');
+  if(!due){ box.innerHTML=''; return; }
+  const today = new Date(); today.setHours(0,0,0,0);
+  const rows = TASKS.filter(t=>t.days!==undefined && !done[t.id])
+    .map(t=>{ const d=new Date(due); d.setDate(d.getDate()+t.days);
+      return {t, d, diff: Math.round((d-today)/86400000)}; })
+    .filter(r=>r.diff>=-30).sort((a,b)=>a.d-b.d).slice(0,3);
+  box.innerHTML = rows.map(r=>
+    `<div class="n"><b>${r.diff<0?(-r.diff)+'日過ぎ':r.diff===0?'今日':'あと'+r.diff+'日'}</b><span>${r.t.t}</span><small>${r.d.toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})}</small></div>`).join('');
+}
+// 共有リンク（予定日＋チェック状態をURLに埋め込む）
+document.getElementById('shareBtn').addEventListener('click', async ()=>{
+  const state = btoa(unescape(encodeURIComponent(JSON.stringify({due:dueInput.value, done}))));
+  const url = location.origin + location.pathname + '#s=' + state;
+  try{ await navigator.clipboard.writeText(url); alert('コピーした'); }
+  catch{ prompt('このリンクを送って', url); }
+});
+if(location.hash.startsWith('#s=')){
+  try{
+    const st = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+    if(st.due){ dueInput.value = st.due; store.set('due', st.due); }
+    if(st.done){ Object.assign(done, st.done); store.set('done', done); }
+    history.replaceState(null,'',location.pathname);
+  }catch(e){}
+}
+
+renderDue(); renderNext();
 renderLeave();
 
 fetch('news.json').then(r=>r.json()).then(d=>{
   const fmt = iso => iso ? new Date(iso).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'}) : '';
   document.getElementById('newsUpdated').textContent = d.updated ? fmt(d.updated)+'更新' : '';
-  document.getElementById('newsList').innerHTML = (d.items||[]).map(it=>
-    `<a href="${it.url}" target="_blank" rel="noopener"><div class="t">${it.title}</div><div class="m">${fmt(it.date)}　${it.source||''}</div></a>`).join('');
+  document.getElementById('newsList').innerHTML = [...(d.items||[])].sort((a,b)=>(b.official?1:0)-(a.official?1:0)).map(it=>
+    `<a href="${it.url}" target="_blank" rel="noopener"><div class="t">${it.title}</div><div class="m">${fmt(it.date)}　${it.official?'公式・':''}${it.source||''}</div></a>`).join('');
 }).catch(()=>{ document.getElementById('news').style.display='none'; });
 </script>
 </body>
