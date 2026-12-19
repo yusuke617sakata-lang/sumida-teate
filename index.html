@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>すみだ てあて帖｜墨田区で使える妊娠・出産・子育ての制度</title>
+<meta name="description" content="墨田区に住む夫婦が、妊娠から18歳までに使える国・東京都・墨田区の制度を、いつ・いくら・どこに申請するかでまとめた自分用の帖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf8f4; --ink:#1c1a17; --sub:#6f6a61; --line:#e3ddd2;
+  --card:#ffffff; --accent:#c73e2e; --accent-soft:#fbeae7;
+  --gold:#b98a2f; --gold-soft:#f7efdb; --green:#2e7d5b; --green-soft:#e6f2ec;
+  --blue:#31597f; --blue-soft:#e8eff5; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 80px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;flex:none}
+.hbar b{font-family:"Zen Maru Gothic",sans-serif;font-size:19px;letter-spacing:.04em}
+.hbar span{color:var(--sub);font-size:12.5px;margin-left:auto;text-align:right}
+/* hero */
+.hero{padding:44px 0 8px}
+.hero .kicker{color:var(--accent);font-weight:900;letter-spacing:.22em;font-size:12px}
+.hero h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(30px,7vw,46px);line-height:1.25;margin:10px 0 12px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--sub);max-width:34em}
+.duebox{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.duebox label{font-weight:700;font-size:14px}
+.duebox input[type=date]{font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--paper);color:var(--ink)}
+.duebox .count{margin-left:auto;text-align:right}
+.duebox .count b{font-family:"Zen Maru Gothic",sans-serif;font-size:26px;color:var(--accent)}
+.duebox .count small{display:block;color:var(--sub);font-size:12px}
+.note{font-size:12px;color:var(--sub);margin-top:8px}
+/* summary */
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 6px}
+.sum{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 16px}
+.sum:nth-child(2){background:var(--accent)}
+.sum:nth-child(3){background:var(--green)}
+.sum small{display:block;font-size:12px;opacity:.85;font-weight:700;letter-spacing:.06em}
+.sum b{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(20px,4.6vw,30px);line-height:1.3}
+.sum p{font-size:12px;opacity:.85;line-height:1.55}
+@media(max-width:640px){.summary{grid-template-columns:1fr}.sum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}}
+/* nav */
+nav.stages{position:sticky;top:63px;z-index:15;background:rgba(250,248,244,.94);backdrop-filter:blur(8px);padding:12px 0;margin-top:18px}
+nav.stages .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+nav.stages .row::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.pill.on{background:var(--ink);color:#fff}
+.pill:hover{background:var(--ink);color:#fff}
+/* sections */
+section{margin-top:38px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2.5px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.sec-head h2{font-family:"Zen Maru Gothic",sans-serif;font-size:24px;font-weight:900}
+.sec-head span{color:var(--sub);font-size:13px}
+.sec-head .when{margin-left:auto;color:var(--accent);font-weight:900;font-size:13px;white-space:nowrap}
+/* cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative;display:flex;flex-direction:column;gap:8px}
+.card.done{opacity:.55}
+.card .top{display:flex;gap:8px;align-items:flex-start}
+.tag{font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:2px 10px;flex:none;margin-top:3px}
+.tag.kuni{background:var(--blue-soft);color:var(--blue)}
+.tag.to{background:var(--gold-soft);color:var(--gold)}
+.tag.ku{background:var(--accent-soft);color:var(--accent)}
+.tag.kaisha{background:var(--green-soft);color:var(--green)}
+.card h3{font-size:17px;line-height:1.4}
+.stamp{margin-left:auto;flex:none;text-align:center;border:2px solid var(--accent);color:var(--accent);border-radius:10px;padding:4px 10px;transform:rotate(2deg);font-family:"Zen Maru Gothic",sans-serif}
+.stamp b{font-size:17px;line-height:1.2;display:block}
+.stamp small{font-size:10.5px;font-weight:700}
+.stamp.plain{border-color:var(--sub);color:var(--sub)}
+.card p{font-size:14px;color:#3d3933}
+.meta{font-size:13px;color:var(--sub);display:grid;gap:2px}
+.meta b{color:var(--ink);font-weight:700}
+.deadline{color:var(--accent);font-weight:900}
+.card .foot{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px;font-size:13px}
+.card .foot a{font-weight:700;text-decoration:none}
+.card .foot a:hover{text-decoration:underline}
+.check{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;color:var(--sub);user-select:none}
+.check input{width:19px;height:19px;accent-color:var(--green);cursor:pointer}
+/* calculator */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:12px}
+.calc h3{font-family:"Zen Maru Gothic",sans-serif;font-size:19px;margin-bottom:4px}
+.calc>p{color:var(--sub);font-size:13.5px;margin-bottom:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.fields{grid-template-columns:1fr}}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.field .in{display:flex;align-items:center;gap:6px}
+.field input{width:100%;font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--paper);color:var(--ink)}
+.field span{color:var(--sub);font-size:13px;flex:none}
+.result{margin-top:16px;background:var(--paper);border-radius:14px;padding:14px 16px;font-size:14.5px;display:grid;gap:4px}
+.result .total{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;color:var(--accent)}
+.result .row{display:flex;justify-content:space-between;gap:12px}
+.result .row span:first-child{color:var(--sub)}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:64px 1fr 96px;align-items:center;gap:10px;font-size:13px}
+.bar .track{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.bar b{text-align:right}
+/* checklist */
+.tasks{display:grid;gap:10px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.task.done{opacity:.55}
+.task.done .t{text-decoration:line-through}
+.task input{width:21px;height:21px;accent-color:var(--green);flex:none;margin-top:2px;cursor:pointer}
+.task .t{font-weight:700}
+.task p{font-size:13.5px;color:var(--sub)}
+.task .date{margin-left:auto;flex:none;text-align:right;font-size:12.5px;color:var(--sub)}
+.task .date b{display:block;color:var(--accent);font-size:14px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--sub);font-size:12.5px;display:grid;gap:6px}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <div class="logo">帖</div><b>すみだ てあて帖</b>
+  <span>墨田区だけ・自分用<br>確認日 2026-12-19</span>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">SUMIDA ONLY</div>
+    <h1>墨田区で子育てすると、<br><em>いくら・いつ・どこで</em>もらえる？</h1>
+    <p>国・東京都・墨田区の制度のうち、この家に当てはまるものだけを集めた帖。金額は公式ページで確認したものだけを載せ、申請先と期限まで書いてある。</p>
+    <div class="duebox">
+      <label for="due">出産予定日</label>
+      <input type="date" id="due">
+      <div class="count"><b id="countMain">—</b><small id="countSub">予定日を入れると逆算します</small></div>
+    </div>
+    <p class="note">入力はこの端末の中だけに保存されます（サーバーには送られません）。</p>
+  </div>
+
+  <div class="summary">
+    <div class="sum"><small>妊娠〜1歳の一時金・クーポン</small><b id="sumOnce">—</b><p>妊婦支援給付・赤ちゃんファースト等。無痛分娩助成と出産育児一時金は別枠</p></div>
+    <div class="sum"><small>18歳年度末までの手当</small><b id="sumLong">—</b><p>児童手当＋018サポートの概算（現行制度が続いた場合）</p></div>
+    <div class="sum"><small>手伝ってもらえる時間</small><b>288時間＋</b><p>家事・育児サポーター 各年齢96時間×3区分。ほかにベビーシッター補助 年144時間</p></div>
+  </div>
+
+  <nav class="stages"><div class="row" id="stageNav"></div></nav>
+  <main id="main"></main>
+
+  <section id="calc">
+    <div class="sec-head"><h2>計算する</h2><span>入力は端末内保存</span></div>
+
+    <div class="calc">
+      <h3>産休・育休のお金（夫婦2人分）</h3>
+      <p>育児休業給付金は休業前6か月の賃金が基礎（67%→180日以降50%）。両親とも14日以上休むと、最初の28日分に13%が上乗せされ、合わせて80%＝手取り10割相当になる。出産手当金は標準報酬月額の直近12か月平均が基礎。</p>
+      <div class="fields">
+        <div class="field"><label>妻の月給（総支給）</label><div class="in"><input type="number" id="wWage" inputmode="numeric" placeholder="430000"><span>円</span></div></div>
+        <div class="field"><label>妻の育休（産後休業のあと）</label><div class="in"><input type="number" id="wMonths" inputmode="numeric" placeholder="10"><span>か月</span></div></div>
+        <div class="field"><label>夫の月給（総支給）</label><div class="in"><input type="number" id="hWage" inputmode="numeric" placeholder="450000"><span>円</span></div></div>
+        <div class="field"><label>夫の育休</label><div class="in"><input type="number" id="hMonths" inputmode="numeric" placeholder="2"><span>か月</span></div></div>
+        <div class="field"><label>妻の標準報酬月額（12か月平均）</label><div class="in"><input type="number" id="wStd" inputmode="numeric" placeholder="398000"><span>円</span></div></div>
+      </div>
+      <div class="result" id="leaveResult"></div>
+      <p class="note">概算。賃金日額には上限があり毎年8月1日に改定される。実際の支給は会社経由でハローワーク／健康保険へ申請。</p>
+    </div>
+
+    <div class="calc">
+      <h3>児童手当＋018サポート、積み上がり</h3>
+      <p>児童手当は3歳未満 月15,000円、3歳〜高校生年代 月10,000円（所得制限なし）。018サポートは月5,000円。予定日から18歳年度末までの累計。</p>
+      <div class="bars" id="longBars"></div>
+      <p class="note" id="longNote"></p>
+    </div>
+  </section>
+
+  <section id="tasks">
+    <div class="sec-head"><h2>やること帖</h2><span>期限のあるものだけ</span><span class="when" id="taskProgress"></span></div>
+    <div class="tasks" id="taskList"></div>
+  </section>
+
+  <footer>
+    <p>この帖は自分用のメモです。制度の最終確認は各カードの公式リンク（墨田区・東京都・厚生労働省・協会けんぽ）で。金額・条件は年度で変わることがあります。</p>
+    <p>「要確認」と書いた項目は、公式ページで金額を確定できなかったものです。申請前に窓口で確かめてください。</p>
+  </footer>
+</div>
+
+<script>
+const yen = n => Math.round(n).toLocaleString('ja-JP') + '円';
+const man = n => (Math.round(n/1000)/10).toLocaleString('ja-JP') + '万円';
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem('teate:'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem('teate:'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- data: この家に当てはまる制度だけ ---------- */
+const STAGES = [
+  {id:'ninshin', label:'妊娠中', sub:'いま使えるもの'},
+  {id:'shussan', label:'出産', sub:'入院〜退院まわり'},
+  {id:'zero', label:'0歳', sub:'生まれてすぐ〜1歳'},
+  {id:'ichi', label:'1〜2歳', sub:'保育園と預け先'},
+  {id:'zutto', label:'ずっと', sub:'18歳年度末まで'},
+];
+const WHO = {kuni:'国', to:'東京都', ku:'墨田区', kaisha:'会社・保険'};
+const PROGRAMS = [
+ // 妊娠中
+ {stage:'ninshin', who:'ku', name:'妊婦健診の受診票', amount:'14回分', sub:'＋超音波4回', once:0,
+  body:'一般健診14回、超音波検査4回、子宮頸がん検診1回の受診票。都内の医療機関で使え、健診費用の一部が公費負担になる。',
+  when:'妊娠届出のときに交付', where:'すみだ保健子育て総合センター等', url:'https://www.city.sumida.lg.jp/wkg/reiki_int/reiki_honbun/g108RG00001496.html'},
+ {stage:'ninshin', who:'ku', name:'ゆりかご・すみだ面接＋育児パッケージ', amount:'2万円分', sub:'こども商品券', once:20000,
+  body:'保健師等との妊婦面接を受けると、こども商品券の育児パッケージがもらえる。令和8年度は2万円（前年度まで1万円）。受け取り済みか要確認。',
+  when:'妊娠届出後、早めに', where:'すみだ保健子育て総合センター', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ {stage:'ninshin', who:'kuni', name:'妊婦のための支援給付（1回目）', amount:'5万円', sub:'現金orクーポン', once:50000,
+  body:'妊娠届を出し、ゆりかご面接を受けた妊婦に5万円。現金か電子クーポンを選べる。',
+  when:'妊娠届出＋面接のあと申請', where:'墨田区（健康推進課）', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ {stage:'ninshin', who:'ku', name:'家事・育児サポーター事業', amount:'96時間', sub:'妊娠期〜0歳', once:0,
+  body:'提携事業者の家事・育児サービスを、区の利用券で一定負担で使える。妊娠期〜0歳、1歳、2歳の各区分で96時間まで。事由は問わない。申請から利用券の発送まで約2週間かかる。',
+  when:'母子健康手帳の交付後から登録可', where:'子育て支援総合センターへ申請フォーム', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/sodan/kajiikuji.html'},
+ {stage:'ninshin', who:'kaisha', name:'産前休業＋出産手当金', amount:'約2/3', sub:'標準報酬月額ベース', once:0,
+  body:'出産予定日の42日前から本人の請求で休める。休業中は健康保険から出産手当金（標準報酬月額の直近12か月平均÷30×2/3）。社会保険料は免除。',
+  when:'予定日の42日前から', where:'会社経由で健康保険へ', url:'https://www.kyoukaikenpo.or.jp/benefit/childbirth/002/'},
+ // 出産
+ {stage:'shussan', who:'kuni', name:'出産育児一時金', amount:'50万円', sub:'分娩費に充当', once:0, separate:'一時金',
+  body:'産科医療補償制度に加入した医療機関で22週以降に出産した場合、1児につき50万円。直接支払制度を使えば、窓口では差額だけ払う。',
+  when:'入院前に医療機関と合意文書', where:'医療機関／加入する健康保険', url:'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/shussan/index.html'},
+ {stage:'shussan', who:'to', name:'無痛分娩費用助成', amount:'最大10万円', sub:'条件付き', once:0, separate:'条件付き',
+  body:'都が公表する対象医療機関で硬膜外麻酔等の無痛分娩をした場合、請求額と10万円の安い方を助成。都内自治体で妊娠届出をし、申請日まで都内に住民登録があることが条件。',
+  when:'出産の翌日から1年以内に電子申請', where:'東京都（福祉局）', deadline:'出産後1年以内', url:'https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/kouhuyoukou3-pdf-1'},
+ {stage:'shussan', who:'kaisha', name:'出生時育児休業（産後パパ育休）＋出生後休業支援給付金', amount:'80%', sub:'最初の28日', once:0,
+  body:'子の出生後8週間以内に最大28日。両親とも14日以上休むと、67%の給付に13%が上乗せされ、合わせて80%＝手取り10割相当になる。',
+  when:'出生後8週間以内', where:'会社経由でハローワーク', url:'https://jsite.mhlw.go.jp/fukui-roudoukyoku/content/contents/002163939.pdf'},
+ {stage:'shussan', who:'kaisha', name:'育児休業給付金', amount:'67%→50%', sub:'180日で切替', once:0,
+  body:'休業開始時賃金日額×日数×67%（最初の180日）、以降50%。賃金日額には上限あり。育休中は社会保険料免除、給付は非課税。',
+  when:'育休開始後、2か月ごとに申請', where:'会社経由でハローワーク', url:'https://jsite.mhlw.go.jp/hyogo-roudoukyoku/content/contents/002872749.pdf'},
+ // 0歳
+ {stage:'zero', who:'kuni', name:'妊婦のための支援給付（2回目）', amount:'5万円', sub:'子1人につき', once:50000,
+  body:'出生通知票（赤ちゃん訪問連絡票）を提出し、赤ちゃん訪問を受けたあとに申請。現金か電子クーポン。',
+  when:'赤ちゃん訪問のあと', where:'墨田区（健康推進課）', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ {stage:'zero', who:'to', name:'赤ちゃんファーストギフト', amount:'10万円分', sub:'育児用品等', once:100000,
+  body:'出生日時点で都内に住民登録がある子が対象。育児用品や子育て支援サービスに使える10万円分。018サポートと同時申請できる。',
+  when:'出生後、018と同時申請', where:'東京都（オンライン）', url:'https://018support.metro.tokyo.lg.jp/info/20250328.html'},
+ {stage:'zero', who:'ku', name:'産後ケア事業', amount:'1,000円〜', sub:'4つの型', once:0,
+  body:'産後1年未満（宿泊・日帰りは原則産後4か月未満）。宿泊型6泊7日で1泊2日9,000円〜、日帰り型4回で1回3,000円〜、外来型4回・訪問型3回は1回1,000円。事前申請と利用承認が必要なので妊娠中から申請しておく。',
+  when:'妊娠中から申請可', where:'墨田区（健康推進課）', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ {stage:'zero', who:'ku', name:'こんにちは赤ちゃん訪問・乳幼児健診・予防接種', amount:'無料', sub:'訪問＋健診', once:0, plain:true,
+  body:'生後4か月までに全戸訪問。健診は3〜4か月、6〜7か月、9〜10か月、1歳6か月、3歳。定期予防接種も公費。',
+  when:'区から案内が届く', where:'すみだ保健子育て総合センター', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ {stage:'zero', who:'ku', name:'ファミリー・アテンダント事業', amount:'最大2.1万円分', sub:'月1回訪問', once:21000,
+  body:'生後5〜11か月に月1回、見守り支援員が訪問し、育児支援品に使える電子チケット3,000円分がもらえる（最大7回）。対象世帯へ区から通知。',
+  when:'生後5か月ごろから', where:'墨田区（通知が届く）', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ {stage:'zero', who:'ku', name:'ベビーシッター利用支援（一時預かり）', amount:'年144時間', sub:'要確認', once:0,
+  body:'認定事業者のベビーシッター利用料を補助。日中2,500円/時、夜間3,500円/時、年度144時間までとされる。対象事業者と申請方法は公式で要確認。',
+  when:'利用前に事業者確認', where:'墨田区', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ // 1〜2歳
+ {stage:'ichi', who:'ku', name:'バースデーサポート', amount:'6万円分', sub:'第1子・1歳', once:60000,
+  body:'1歳の誕生日に墨田区に住民登録がある家庭へ、子育てアンケート回答で電子クーポン。第1子6万円分、第2子7万円分、第3子以降8万円分。',
+  when:'1歳の誕生日ごろ案内', where:'墨田区', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ {stage:'ichi', who:'ku', name:'保育園（認可）の保育料無償化', amount:'0円', sub:'通常保育料', once:0,
+  body:'令和7年9月から、墨田区で保育料を算定する認可保育施設の通常保育料は第1子も無償。延長保育・教材費等は対象外。5月生まれなら2028年4月の1歳児クラスが本命で、申込は例年その前年11〜12月ごろ。',
+  when:'入園前年の秋に申込案内', where:'墨田区 子ども施設課', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/azukeru/hoikuen/zaien/zaienchuunotebiki.files/R8zaientebiki.pdf'},
+ {stage:'ichi', who:'ku', name:'すみだファミリー・サポート・センター', amount:'会員制', sub:'生後43日〜', once:0, plain:true,
+  body:'子育ての援助を受けたい家庭と、援助したい地域の人を結ぶ会員組織。送迎や短時間の預かりに。',
+  when:'必要なときに登録', where:'墨田区', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/index.html'},
+ // ずっと
+ {stage:'zutto', who:'kuni', name:'児童手当', amount:'月1.5万→1万円', sub:'18歳年度末まで', once:0,
+  body:'3歳未満は月15,000円、3歳〜高校生年代は月10,000円。所得制限なし。原則、申請の翌月分から支給されるので、出生後すぐ申請する。',
+  when:'出生後すぐ', where:'墨田区 子育て支援課（電子・郵送可）', deadline:'出生翌日から15日以内が安全', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/teate_zyosei/teate/kodomo-teate.html'},
+ {stage:'zutto', who:'to', name:'018サポート', amount:'月5,000円', sub:'0〜18歳', once:0,
+  body:'都内在住の0〜18歳の子に月5,000円。赤ちゃんファーストと同時申請できる。',
+  when:'出生後すぐ', where:'東京都（オンライン）', url:'https://018support.metro.tokyo.lg.jp/info/20250328.html'},
+ {stage:'zutto', who:'ku', name:'子ども医療費助成（マル乳・マル子・マル青）', amount:'自己負担なし', sub:'18歳年度末まで', once:0,
+  body:'入院・通院の保険診療自己負担分を助成。医療証の交付申請が必要で、出生日の翌日から15日以内に申請すると出生日から有効になる。',
+  when:'出生後すぐ', where:'墨田区 子育て支援課（電子・郵送可）', deadline:'出生翌日から15日以内', url:'https://www.city.sumida.lg.jp/kosodate_kyouiku/kosodate_site/teate_jyosei_shien/teate_zyosei/jyosei/nyuuyouji_iryouhi.html'},
+];
+const TASKS = [
+ {id:'t1', t:'家事・育児サポーターに登録申請', p:'利用券の発送まで約2週間。妊娠期の96時間は1歳の誕生日前日まで有効。', rel:'今すぐ'},
+ {id:'t2', t:'産後ケアの利用申請', p:'承認通知が届いてから施設予約。退院直後に使いたいなら妊娠中に。', rel:'妊娠中'},
+ {id:'t3', t:'会社へ産休・育休の申出', p:'育休は原則1か月前まで、産後パパ育休は2週間前まで。夫婦2人分。', rel:'予定日の1か月前まで', days:-30},
+ {id:'t4', t:'産前休業の開始', p:'予定日の42日前から。出産手当金の申請書類も会社と確認。', rel:'予定日の42日前', days:-42},
+ {id:'t5', t:'出生届', p:'生まれた日を含めて14日以内に市区町村へ。', rel:'出生後14日以内', days:14},
+ {id:'t6', t:'児童手当＋子ども医療証の申請', p:'出生日の翌日から15日以内。遅れると遡れない。電子申請・郵送可。', rel:'出生後15日以内', days:15},
+ {id:'t7', t:'018サポート＋赤ちゃんファースト同時申請', p:'東京都のオンライン申請。まとめて一度で済む。', rel:'出生後すぐ'},
+ {id:'t8', t:'健康保険の扶養追加', p:'会社経由。医療証の申請にも保険情報が要るので早めに。', rel:'出生後すぐ'},
+ {id:'t9', t:'出生通知票を出して赤ちゃん訪問を受ける', p:'妊婦支援給付2回目（5万円）の申請条件。', rel:'生後1か月ごろ'},
+ {id:'t10', t:'無痛分娩助成の申請（該当する場合）', p:'領収書・明細書を保管。出産の翌日から1年以内に電子申請。', rel:'出産後1年以内', days:365},
+ {id:'t11', t:'保育園の申込案内を確認', p:'2028年4月入園なら2027年秋に案内配布の見込み。園見学はその前に。', rel:'2027年秋ごろ'},
+];
+
+/* ---------- render ---------- */
+const done = store.get('done', {});
+const main = document.getElementById('main');
+const nav = document.getElementById('stageNav');
+nav.innerHTML = STAGES.map(s=>`<a class="pill" href="#sec-${s.id}">${s.label}</a>`).join('')
+  + '<a class="pill" href="#calc">計算する</a><a class="pill" href="#tasks">やること帖</a>';
+
+for (const s of STAGES){
+  const items = PROGRAMS.filter(p=>p.stage===s.id);
+  const sec = document.createElement('section');
+  sec.id = 'sec-'+s.id;
+  sec.innerHTML = `<div class="sec-head"><h2>${s.label}</h2><span>${s.sub}</span><span class="when">${items.length}件</span></div>
+    <div class="grid">${items.map(p=>{
+      const id = p.name;
+      return `<article class="card ${done[id]?'done':''}" data-id="${id}">
+        <div class="top"><span class="tag ${p.who}">${WHO[p.who]}</span><h3>${p.name}</h3>
+        <div class="stamp ${p.plain?'plain':''}"><b>${p.amount}</b><small>${p.sub||''}</small></div></div>
+        <p>${p.body}</p>
+        <div class="meta">
+          <span><b>いつ</b>　${p.when}</span>
+          <span><b>どこ</b>　${p.where}</span>
+          ${p.deadline?`<span class="deadline">期限　${p.deadline}</span>`:''}
+        </div>
+        <div class="foot"><a href="${p.url}" target="_blank" rel="noopener">公式ページ ↗</a>
+        <label class="check"><input type="checkbox" data-check="${id}" ${done[id]?'checked':''}>済んだ</label></div>
+      </article>`;}).join('')}</div>`;
+  main.appendChild(sec);
+}
+document.addEventListener('change', e=>{
+  const id = e.target.dataset && e.target.dataset.check;
+  if(!id) return;
+  done[id] = e.target.checked; store.set('done', done);
+  const card = document.querySelector(`[data-id="${CSS.escape(id)}"]`);
+  if(card) card.classList.toggle('done', e.target.checked);
+  renderTasks();
+});
+
+/* summary totals (computed from data) */
+const onceTotal = PROGRAMS.reduce((a,p)=>a+(p.once||0),0);
+document.getElementById('sumOnce').textContent = man(onceTotal);
+
+/* long-term: 児童手当 + 018, birth month from due date (default 2027-05) */
+function longTerm(due){
+  const birth = due ? new Date(due) : new Date(2027,4,23);
+  // months from month after birth to March after 18th birthday
+  const endY = birth.getFullYear()+18 + (birth.getMonth()>=3 ? 1 : 0); // March of fiscal year turning 18
+  const months = (endY - birth.getFullYear())*12 + (3 - (birth.getMonth()+1));
+  const jido = 15000*Math.min(36,months) + 10000*Math.max(0,months-36);
+  const zero18 = 5000*months;
+  return {months, jido, zero18, total:jido+zero18, birth};
+}
+function renderLong(due){
+  const L = longTerm(due);
+  document.getElementById('sumLong').textContent = '約' + man(L.total);
+  const ages = [1,3,6,12,18];
+  document.getElementById('longBars').innerHTML = ages.map(a=>{
+    const m = Math.min(L.months, a*12);
+    const v = 15000*Math.min(36,m) + 10000*Math.max(0,m-36) + 5000*m;
+    const pct = Math.round(v/L.total*100);
+    const label = a===18 ? '18歳年度末' : a+'歳まで';
+    return `<div class="bar"><span>${label}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div><b>${man(v)}</b></div>`;
+  }).join('');
+  document.getElementById('longNote').textContent =
+    `内訳（概算）: 児童手当 15,000円×36か月＋10,000円×${Math.max(0,L.months-36)}か月＝${yen(L.jido)}、018サポート 5,000円×${L.months}か月＝${yen(L.zero18)}。支給開始月や制度変更で前後します。`;
+}
+
+/* due date + countdown */
+const dueInput = document.getElementById('due');
+dueInput.value = store.get('due','');
+function fmtDate(d){ return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`; }
+function renderDue(){
+  const v = dueInput.value;
+  store.set('due', v);
+  const main = document.getElementById('countMain'), sub = document.getElementById('countSub');
+  if(!v){ main.textContent='—'; sub.textContent='予定日を入れると逆算します'; }
+  else{
+    const due = new Date(v+'T00:00:00'), today = new Date(); today.setHours(0,0,0,0);
+    const diff = Math.round((due-today)/86400000);
+    const weeks = Math.floor((280-diff)/7), days = (280-diff)%7;
+    if(diff>=0){ main.textContent = `あと${diff}日`; sub.textContent = `妊娠${weeks}週${days}日ごろ（40週0日＝予定日として計算）`; }
+    else{ main.textContent = `予定日から${-diff}日`; sub.textContent = '生まれたら出生日で入れ直してください'; }
+  }
+  renderLong(v);
+  renderTasks();
+}
+dueInput.addEventListener('change', renderDue);
+
+/* tasks */
+function renderTasks(){
+  const v = dueInput.value;
+  const due = v ? new Date(v+'T00:00:00') : null;
+  document.getElementById('taskList').innerHTML = TASKS.map(t=>{
+    let dateHtml = `<b>${t.rel}</b>`;
+    if(due && typeof t.days==='number'){
+      const d = new Date(due); d.setDate(d.getDate()+t.days);
+      dateHtml += fmtDate(d) + 'ごろ';
+    }
+    return `<div class="task ${done[t.id]?'done':''}">
+      <input type="checkbox" data-check="${t.id}" ${done[t.id]?'checked':''}>
+      <div><div class="t">${t.t}</div><p>${t.p}</p></div>
+      <div class="date">${dateHtml}</div></div>`;
+  }).join('');
+  const n = TASKS.filter(t=>done[t.id]).length;
+  document.getElementById('taskProgress').textContent = `${n}/${TASKS.length} 済み`;
+}
+
+/* leave calculator */
+const CAP_DAILY = 16540; // 休業開始時賃金日額の上限（2026-08-01時点、毎年改定）
+function leaveBenefit(wage, months, bothLong){
+  if(!wage || !months) return null;
+  const daily = Math.min(wage/30, CAP_DAILY);
+  const days = Math.round(months*30);
+  const first = Math.min(days,180), rest = Math.max(0,days-180);
+  const base = daily*first*0.67 + daily*rest*0.50;
+  const bonus = bothLong ? daily*Math.min(days,28)*0.13 : 0;
+  return {base, bonus, total:base+bonus, days};
+}
+const fields = ['wWage','wMonths','hWage','hMonths','wStd'];
+fields.forEach(id=>{
+  const el = document.getElementById(id);
+  el.value = store.get(id,'');
+  el.addEventListener('input', ()=>{ store.set(id, el.value); renderLeave(); });
+});
+function num(id){ const v = parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
+function renderLeave(){
+  const wM = num('wMonths'), hM = num('hMonths');
+  const bothLong = wM*30>=14 && hM*30>=14;
+  const w = leaveBenefit(num('wWage'), wM, bothLong);
+  const h = leaveBenefit(num('hWage'), hM, bothLong);
+  const std = num('wStd');
+  const shussan = std ? std/30*(2/3)*98 : 0;
+  const el = document.getElementById('leaveResult');
+  if(!w && !h && !shussan){ el.innerHTML = '<span style="color:var(--sub)">月給と育休の月数を入れると計算します。</span>'; return; }
+  const rows = [];
+  if(shussan) rows.push(['出産手当金（産前42日＋産後56日）', yen(shussan)]);
+  if(w) rows.push([`妻の育児休業給付金（${w.days}日分）`, yen(w.base) + (w.bonus?` ＋上乗せ ${yen(w.bonus)}`:'')]);
+  if(h) rows.push([`夫の育児休業給付金（${h.days}日分）`, yen(h.base) + (h.bonus?` ＋上乗せ ${yen(h.bonus)}`:'')]);
+  const total = shussan + (w?w.total:0) + (h?h.total:0);
+  el.innerHTML = rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')
+    + `<div class="row"><span>合計（概算）</span><span class="total">${yen(total)}</span></div>`
+    + (bothLong ? '<div class="row"><span>出生後休業支援給付金</span><b>両親とも対象（28日分×13%を含む）</b></div>'
+                : '<div class="row"><span>出生後休業支援給付金</span><b>両親とも14日以上休むと対象</b></div>');
+}
+renderDue();
+renderLeave();
+</script>
+</body>
+</html>
