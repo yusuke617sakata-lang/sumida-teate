@@ -115,6 +115,43 @@ section{margin-top:38px}
 .task .date{margin-left:auto;flex:none;text-align:right;font-size:12.5px;color:var(--sub)}
 .task .date b{display:block;color:var(--accent);font-size:14px}
 footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--sub);font-size:12.5px;display:grid;gap:6px}
+
+/* v2: Behance型 — 大小コントラスト / 数字主役 / 番号セクション */
+.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;align-items:center;padding:56px 0 10px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:36px}}
+.hero h1{font-size:clamp(44px,9vw,76px);letter-spacing:.01em}
+.hero .kicker{font-size:11px}
+.duebox{flex-direction:column;align-items:stretch;gap:10px;border:none;border-radius:26px;padding:24px;transform:rotate(-1.2deg);box-shadow:0 24px 48px rgba(28,26,23,.13)}
+.due-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;letter-spacing:.24em;color:var(--sub)}
+.due-head .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.duebox .count{margin:4px 0 0;text-align:left}
+.duebox .count b{font-size:44px;line-height:1.1}
+.marquee{overflow:hidden;border-block:1.5px solid var(--ink);margin:34px 0 4px;padding:9px 0}
+.marquee-in{display:flex;gap:0;white-space:nowrap;width:max-content;animation:slide 36s linear infinite;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px}
+.marquee-in span{padding:0 14px}
+.marquee-in i{color:var(--accent);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-in{animation:none}}
+.summary{grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.sum{border-radius:26px;padding:24px 22px;box-shadow:0 18px 36px rgba(28,26,23,.12)}
+.sum b{font-size:clamp(30px,5.4vw,44px)}
+.sum small{letter-spacing:.18em;font-size:11px}
+.sec-head{align-items:flex-end;border-bottom:none;margin-bottom:20px;gap:16px}
+.sec-head .num{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:52px;line-height:.9;color:transparent;-webkit-text-stroke:1.8px var(--ink)}
+.sec-head h2{font-size:30px;line-height:1.15}
+.sec-head .when{background:var(--accent);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px}
+.card{border:none;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(28,26,23,.07);transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(28,26,23,.11)}
+.card h3{font-size:18px}
+.stamp{border:none;transform:none;text-align:right;padding:0;color:var(--ink)}
+.stamp b{font-size:25px;letter-spacing:-.01em}
+.stamp small{color:var(--accent);letter-spacing:.1em}
+.stamp.plain{color:var(--sub)}
+.tag{padding:3px 11px}
+.calc{border:none;border-radius:26px;padding:26px;box-shadow:0 10px 28px rgba(28,26,23,.07)}
+.calc h3{font-size:23px}
+.task{border:none;border-radius:18px;box-shadow:0 6px 18px rgba(28,26,23,.05)}
+.pill{padding:8px 18px}
 </style>
 </head>
 <body>
@@ -125,17 +162,20 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
 
 <div class="wrap">
   <div class="hero">
-    <div class="kicker">SUMIDA ONLY</div>
-    <h1>墨田区で子育てすると、<br><em>いくら・いつ・どこで</em>もらえる？</h1>
-    <p>国・東京都・墨田区の制度のうち、この家に当てはまるものだけを集めた帖。金額は公式ページで確認したものだけを載せ、申請先と期限まで書いてある。</p>
+    <div class="hero-left">
+      <div class="kicker">SUMIDA ONLY — 墨田区だけ</div>
+      <h1>もらえるもの、<br><em>全部</em>ここに。</h1>
+      <p>国・東京都・墨田区の制度のうち、この家に当てはまるものだけ。金額は公式ページで確認したものだけを載せ、申請先と期限まで書いてある。</p>
+    </div>
     <div class="duebox">
+      <div class="due-head"><span>COUNTDOWN</span><span class="dot"></span></div>
       <label for="due">出産予定日</label>
       <input type="date" id="due">
       <div class="count"><b id="countMain">—</b><small id="countSub">予定日を入れると逆算します</small></div>
+      <p class="note">入力はこの端末の中だけに保存されます。</p>
     </div>
-    <p class="note">入力はこの端末の中だけに保存されます（サーバーには送られません）。</p>
   </div>
-
+  <div class="marquee" aria-hidden="true"><div class="marquee-in" id="marquee"></div></div>
   <div class="summary">
     <div class="sum"><small>妊娠〜1歳の一時金・クーポン</small><b id="sumOnce">—</b><p>妊婦支援給付・赤ちゃんファースト等。無痛分娩助成と出産育児一時金は別枠</p></div>
     <div class="sum"><small>18歳年度末までの手当</small><b id="sumLong">—</b><p>児童手当＋018サポートの概算（現行制度が続いた場合）</p></div>
@@ -146,7 +186,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
   <main id="main"></main>
 
   <section id="calc">
-    <div class="sec-head"><h2>計算する</h2><span>入力は端末内保存</span></div>
+    <div class="sec-head"><div class="num">06</div><h2>計算する</h2><span>入力は端末内保存</span></div>
 
     <div class="calc">
       <h3>産休・育休のお金（夫婦2人分）</h3>
@@ -171,7 +211,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
   </section>
 
   <section id="tasks">
-    <div class="sec-head"><h2>やること帖</h2><span>期限のあるものだけ</span><span class="when" id="taskProgress"></span></div>
+    <div class="sec-head"><div class="num">07</div><h2>やること帖</h2><span>期限のあるものだけ</span><span class="when" id="taskProgress"></span></div>
     <div class="tasks" id="taskList"></div>
   </section>
 
@@ -289,11 +329,12 @@ const nav = document.getElementById('stageNav');
 nav.innerHTML = STAGES.map(s=>`<a class="pill" href="#sec-${s.id}">${s.label}</a>`).join('')
   + '<a class="pill" href="#calc">計算する</a><a class="pill" href="#tasks">やること帖</a>';
 
-for (const s of STAGES){
+let secNo = 0;
+for (const s of STAGES){ secNo++;
   const items = PROGRAMS.filter(p=>p.stage===s.id);
   const sec = document.createElement('section');
   sec.id = 'sec-'+s.id;
-  sec.innerHTML = `<div class="sec-head"><h2>${s.label}</h2><span>${s.sub}</span><span class="when">${items.length}件</span></div>
+  sec.innerHTML = `<div class="sec-head"><div class="num">0${secNo}</div><h2>${s.label}</h2><span>${s.sub}</span><span class="when">${items.length}件</span></div>
     <div class="grid">${items.map(p=>{
       const id = p.name;
       return `<article class="card ${done[id]?'done':''}" data-id="${id}">
@@ -425,6 +466,8 @@ function renderLeave(){
     + (bothLong ? '<div class="row"><span>出生後休業支援給付金</span><b>両親とも対象（28日分×13%を含む）</b></div>'
                 : '<div class="row"><span>出生後休業支援給付金</span><b>両親とも14日以上休むと対象</b></div>');
 }
+document.getElementById('marquee').innerHTML =
+  Array(2).fill(PROGRAMS.map(p=>`<span>${p.name}</span><i>●</i>`).join('')).join('');
 renderDue();
 renderLeave();
 </script>
