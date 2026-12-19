@@ -46,7 +46,7 @@ try {
 
 const seen = new Set(), items = [];
 for (const it of all.sort((a,b)=>(b.date||'').localeCompare(a.date||''))){
-  const key = it.title.replace(/\s+/g,'');
+  const key = it.title.split(' - ')[0].replace(/\s+/g,'');
   if (seen.has(key)) continue;
   if (!KEYWORDS.some(k => it.title.includes(k))) continue;
   if (EXCLUDE.some(k => it.title.includes(k))) continue;
