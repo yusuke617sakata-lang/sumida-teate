@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>すみだ てあて帖｜墨田区で使える妊娠・出産・子育ての制度</title>
-<meta name="description" content="墨田区に住む夫婦が、妊娠から18歳までに使える国・東京都・墨田区の制度を、いつ・いくら・どこに申請するかでまとめた自分用の帖。">
+<meta name="description" content="墨田区で使える妊娠・出産・子育ての制度まとめ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -157,40 +157,35 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
 <body>
 <header><div class="hbar">
   <div class="logo">帖</div><b>すみだ てあて帖</b>
-  <span>墨田区だけ・自分用<br>確認日 2026-12-19</span>
+  <span>2026-12-19確認</span>
 </div></header>
 
 <div class="wrap">
   <div class="hero">
     <div class="hero-left">
-      <div class="kicker">SUMIDA ONLY — 墨田区だけ</div>
       <h1>もらえるもの、<br><em>全部</em>ここに。</h1>
-      <p>国・東京都・墨田区の制度のうち、この家に当てはまるものだけ。金額は公式ページで確認したものだけを載せ、申請先と期限まで書いてある。</p>
     </div>
     <div class="duebox">
-      <div class="due-head"><span>COUNTDOWN</span><span class="dot"></span></div>
       <label for="due">出産予定日</label>
       <input type="date" id="due">
       <div class="count"><b id="countMain">—</b><small id="countSub">予定日を入れると逆算します</small></div>
-      <p class="note">入力はこの端末の中だけに保存されます。</p>
     </div>
   </div>
-  <div class="marquee" aria-hidden="true"><div class="marquee-in" id="marquee"></div></div>
   <div class="summary">
-    <div class="sum"><small>妊娠〜1歳の一時金・クーポン</small><b id="sumOnce">—</b><p>妊婦支援給付・赤ちゃんファースト等。無痛分娩助成と出産育児一時金は別枠</p></div>
-    <div class="sum"><small>18歳年度末までの手当</small><b id="sumLong">—</b><p>児童手当＋018サポートの概算（現行制度が続いた場合）</p></div>
-    <div class="sum"><small>手伝ってもらえる時間</small><b>288時間＋</b><p>家事・育児サポーター 各年齢96時間×3区分。ほかにベビーシッター補助 年144時間</p></div>
+    <div class="sum"><small>妊娠〜1歳の一時金・クーポン</small><b id="sumOnce">—</b></div>
+    <div class="sum"><small>18歳年度末までの手当</small><b id="sumLong">—</b></div>
+    <div class="sum"><small>手伝ってもらえる時間</small><b>288時間＋</b></div>
   </div>
 
   <nav class="stages"><div class="row" id="stageNav"></div></nav>
   <main id="main"></main>
 
   <section id="calc">
-    <div class="sec-head"><div class="num">06</div><h2>計算する</h2><span>入力は端末内保存</span></div>
+    <div class="sec-head"><div class="num">06</div><h2>計算する</h2></div>
 
     <div class="calc">
       <h3>産休・育休のお金（夫婦2人分）</h3>
-      <p>育児休業給付金は休業前6か月の賃金が基礎（67%→180日以降50%）。両親とも14日以上休むと、最初の28日分に13%が上乗せされ、合わせて80%＝手取り10割相当になる。出産手当金は標準報酬月額の直近12か月平均が基礎。</p>
+      <p>67%（180日まで）→50%。両親とも14日以上休むと最初の28日分に13%上乗せ。</p>
       <div class="fields">
         <div class="field"><label>妻の月給（総支給）</label><div class="in"><input type="number" id="wWage" inputmode="numeric" placeholder="430000"><span>円</span></div></div>
         <div class="field"><label>妻の育休（産後休業のあと）</label><div class="in"><input type="number" id="wMonths" inputmode="numeric" placeholder="10"><span>か月</span></div></div>
@@ -199,26 +194,23 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
         <div class="field"><label>妻の標準報酬月額（12か月平均）</label><div class="in"><input type="number" id="wStd" inputmode="numeric" placeholder="398000"><span>円</span></div></div>
       </div>
       <div class="result" id="leaveResult"></div>
-      <p class="note">概算。賃金日額には上限があり毎年8月1日に改定される。実際の支給は会社経由でハローワーク／健康保険へ申請。</p>
+      <p class="note">概算。上限あり（毎年8月1日改定）。</p>
     </div>
 
     <div class="calc">
       <h3>児童手当＋018サポート、積み上がり</h3>
-      <p>児童手当は3歳未満 月15,000円、3歳〜高校生年代 月10,000円（所得制限なし）。018サポートは月5,000円。予定日から18歳年度末までの累計。</p>
+      
       <div class="bars" id="longBars"></div>
       <p class="note" id="longNote"></p>
     </div>
   </section>
 
   <section id="tasks">
-    <div class="sec-head"><div class="num">07</div><h2>やること帖</h2><span>期限のあるものだけ</span><span class="when" id="taskProgress"></span></div>
+    <div class="sec-head"><div class="num">07</div><h2>やること帖</h2><span class="when" id="taskProgress"></span></div>
     <div class="tasks" id="taskList"></div>
   </section>
 
-  <footer>
-    <p>この帖は自分用のメモです。制度の最終確認は各カードの公式リンク（墨田区・東京都・厚生労働省・協会けんぽ）で。金額・条件は年度で変わることがあります。</p>
-    <p>「要確認」と書いた項目は、公式ページで金額を確定できなかったものです。申請前に窓口で確かめてください。</p>
-  </footer>
+  <footer><p>金額・条件は各カードの公式リンクで最終確認を。</p></footer>
 </div>
 
 <script>
@@ -466,8 +458,6 @@ function renderLeave(){
     + (bothLong ? '<div class="row"><span>出生後休業支援給付金</span><b>両親とも対象（28日分×13%を含む）</b></div>'
                 : '<div class="row"><span>出生後休業支援給付金</span><b>両親とも14日以上休むと対象</b></div>');
 }
-document.getElementById('marquee').innerHTML =
-  Array(2).fill(PROGRAMS.map(p=>`<span>${p.name}</span><i>●</i>`).join('')).join('');
 renderDue();
 renderLeave();
 </script>
