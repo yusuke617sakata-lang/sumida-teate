@@ -113,6 +113,14 @@ main.page{margin-left:216px;padding:28px 28px 70px 6px;max-width:980px}
 .task p{font-size:13.5px;color:#5d564a}
 .task .date{margin-left:auto;flex:none;text-align:right;font-size:12.5px;color:var(--sub);font-weight:700}
 .task .date b{display:block;color:#c0392b;font-size:14px}
+
+/* ニュース：吹き出し行 */
+.b-news{background:#e7eef7}
+.news{display:grid;gap:14px}
+.news a{background:#fff;border-radius:26px;padding:18px 22px;position:relative;display:block;text-decoration:none;color:var(--ink)}
+.news a::before{content:"";position:absolute;left:-9px;top:26px;border:6px solid transparent;border-right:12px solid #fff;border-left:0}
+.news .t{font-weight:900;font-size:15.5px;line-height:1.55}
+.news .m{font-size:12.5px;color:var(--sub);font-weight:700;margin-top:6px}
 footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px}
 
 @media(max-width:860px){
@@ -189,6 +197,12 @@ footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px
     <div class="head"><h2>やること</h2><span class="cnt" id="taskProgress"></span></div>
     <div class="sub">いつまで？</div>
     <div class="tasks" id="taskList"></div>
+  </section>
+
+  <section class="block b-news" id="news">
+    <div class="vlabel">ニュース</div>
+    <div class="head"><h2>ニュース</h2><span class="cnt" id="newsUpdated"></span></div>
+    <div class="news" id="newsList"></div>
   </section>
 
   <footer><p>金額・条件は各項目の公式リンクで最終確認を。</p></footer>
@@ -301,7 +315,8 @@ const done = store.get('done', {});
 const nav = document.getElementById('sideNav');
 nav.innerHTML += STAGES.map(s=>`<a href="#sec-${s.id}"><span class="dot ${STAGE_COLOR[s.id]}">${s.label.slice(0,1)}</span>${s.label}</a>`).join('')
   + '<a href="#calc"><span class="dot v">計</span>計算</a>'
-  + '<a href="#tasks"><span class="dot k">済</span>やること</a>';
+  + '<a href="#tasks"><span class="dot k">済</span>やること</a>'
+  + '<a href="#news"><span class="dot b">新</span>ニュース</a>';
 
 /* ステージごとの色面ブロック */
 const main = document.getElementById('main');
@@ -441,6 +456,13 @@ function renderLeave(){
 }
 renderDue();
 renderLeave();
+
+fetch('news.json').then(r=>r.json()).then(d=>{
+  const fmt = iso => iso ? new Date(iso).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'}) : '';
+  document.getElementById('newsUpdated').textContent = d.updated ? fmt(d.updated)+'更新' : '';
+  document.getElementById('newsList').innerHTML = (d.items||[]).map(it=>
+    `<a href="${it.url}" target="_blank" rel="noopener"><div class="t">${it.title}</div><div class="m">${fmt(it.date)}　${it.source||''}</div></a>`).join('');
+}).catch(()=>{ document.getElementById('news').style.display='none'; });
 </script>
 </body>
 </html>
