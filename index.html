@@ -3,215 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>すみだ てあて帖｜墨田区で使える妊娠・出産・子育ての制度</title>
+<title>すみだ てあて帖</title>
 <meta name="description" content="墨田区で使える妊娠・出産・子育ての制度まとめ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#faf8f4; --ink:#1c1a17; --sub:#6f6a61; --line:#e3ddd2;
-  --card:#ffffff; --accent:#c73e2e; --accent-soft:#fbeae7;
-  --gold:#b98a2f; --gold-soft:#f7efdb; --green:#2e7d5b; --green-soft:#e6f2ec;
-  --blue:#31597f; --blue-soft:#e8eff5; --radius:18px;
+  --cream:#fdf4dc; --ink:#2b2620; --sub:#7a7264;
+  --yellow:#f2b705; --orange:#ef7d31; --green:#4f9d63; --blue:#3d8bc2; --pink:#d96c9e; --purple:#8b7cc8;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:var(--blue)}
-.wrap{max-width:880px;margin:0 auto;padding:0 18px 80px}
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.hbar{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
-.logo{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;flex:none}
-.hbar b{font-family:"Zen Maru Gothic",sans-serif;font-size:19px;letter-spacing:.04em}
-.hbar span{color:var(--sub);font-size:12.5px;margin-left:auto;text-align:right}
-/* hero */
-.hero{padding:44px 0 8px}
-.hero .kicker{color:var(--accent);font-weight:900;letter-spacing:.22em;font-size:12px}
-.hero h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(30px,7vw,46px);line-height:1.25;margin:10px 0 12px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{color:var(--sub);max-width:34em}
-.duebox{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.duebox label{font-weight:700;font-size:14px}
-.duebox input[type=date]{font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--paper);color:var(--ink)}
-.duebox .count{margin-left:auto;text-align:right}
-.duebox .count b{font-family:"Zen Maru Gothic",sans-serif;font-size:26px;color:var(--accent)}
-.duebox .count small{display:block;color:var(--sub);font-size:12px}
-.note{font-size:12px;color:var(--sub);margin-top:8px}
-/* summary */
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 6px}
-.sum{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 16px}
-.sum:nth-child(2){background:var(--accent)}
-.sum:nth-child(3){background:var(--green)}
-.sum small{display:block;font-size:12px;opacity:.85;font-weight:700;letter-spacing:.06em}
-.sum b{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(20px,4.6vw,30px);line-height:1.3}
-.sum p{font-size:12px;opacity:.85;line-height:1.55}
-@media(max-width:640px){.summary{grid-template-columns:1fr}.sum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}}
-/* nav */
-nav.stages{position:sticky;top:63px;z-index:15;background:rgba(250,248,244,.94);backdrop-filter:blur(8px);padding:12px 0;margin-top:18px}
-nav.stages .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-nav.stages .row::-webkit-scrollbar{display:none}
-.pill{flex:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-.pill.on{background:var(--ink);color:#fff}
-.pill:hover{background:var(--ink);color:#fff}
-/* sections */
-section{margin-top:38px}
-.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2.5px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
-.sec-head h2{font-family:"Zen Maru Gothic",sans-serif;font-size:24px;font-weight:900}
-.sec-head span{color:var(--sub);font-size:13px}
-.sec-head .when{margin-left:auto;color:var(--accent);font-weight:900;font-size:13px;white-space:nowrap}
-/* cards */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative;display:flex;flex-direction:column;gap:8px}
-.card.done{opacity:.55}
-.card .top{display:flex;gap:8px;align-items:flex-start}
-.tag{font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:2px 10px;flex:none;margin-top:3px}
-.tag.kuni{background:var(--blue-soft);color:var(--blue)}
-.tag.to{background:var(--gold-soft);color:var(--gold)}
-.tag.ku{background:var(--accent-soft);color:var(--accent)}
-.tag.kaisha{background:var(--green-soft);color:var(--green)}
-.card h3{font-size:17px;line-height:1.4}
-.stamp{margin-left:auto;flex:none;text-align:center;border:2px solid var(--accent);color:var(--accent);border-radius:10px;padding:4px 10px;transform:rotate(2deg);font-family:"Zen Maru Gothic",sans-serif}
-.stamp b{font-size:17px;line-height:1.2;display:block}
-.stamp small{font-size:10.5px;font-weight:700}
-.stamp.plain{border-color:var(--sub);color:var(--sub)}
-.card p{font-size:14px;color:#3d3933}
-.meta{font-size:13px;color:var(--sub);display:grid;gap:2px}
-.meta b{color:var(--ink);font-weight:700}
-.deadline{color:var(--accent);font-weight:900}
-.card .foot{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px;font-size:13px}
-.card .foot a{font-weight:700;text-decoration:none}
-.card .foot a:hover{text-decoration:underline}
-.check{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;color:var(--sub);user-select:none}
-.check input{width:19px;height:19px;accent-color:var(--green);cursor:pointer}
-/* calculator */
-.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:12px}
-.calc h3{font-family:"Zen Maru Gothic",sans-serif;font-size:19px;margin-bottom:4px}
-.calc>p{color:var(--sub);font-size:13.5px;margin-bottom:14px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:640px){.fields{grid-template-columns:1fr}}
-.field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
-.field .in{display:flex;align-items:center;gap:6px}
-.field input{width:100%;font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--paper);color:var(--ink)}
-.field span{color:var(--sub);font-size:13px;flex:none}
-.result{margin-top:16px;background:var(--paper);border-radius:14px;padding:14px 16px;font-size:14.5px;display:grid;gap:4px}
-.result .total{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;color:var(--accent)}
-.result .row{display:flex;justify-content:space-between;gap:12px}
-.result .row span:first-child{color:var(--sub)}
-.bars{display:grid;gap:8px;margin-top:6px}
-.bar{display:grid;grid-template-columns:64px 1fr 96px;align-items:center;gap:10px;font-size:13px}
-.bar .track{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
-.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+body{background:var(--cream);color:var(--ink);font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:#2563a8}
+h1,h2,h3,.maru{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+
+/* 左の固定ナビ（白い角丸・黒い細い輪郭・色分け円） */
+nav.side{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:30;background:#fff;border:1.5px solid var(--ink);border-radius:28px;padding:20px 14px;display:flex;flex-direction:column;gap:6px;width:172px}
+nav.side .brand{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;line-height:1.35;padding:2px 8px 12px;border-bottom:1.5px dotted #d8cdb2;margin-bottom:8px}
+nav.side .brand small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:11px;color:var(--sub);margin-top:4px}
+nav.side a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14.5px;padding:7px 8px;border-radius:999px}
+nav.side a:hover{background:var(--cream)}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;font-family:"Zen Maru Gothic",sans-serif}
+.dot.y{background:var(--yellow);color:#5c4300}.dot.o{background:var(--orange)}.dot.g{background:var(--green)}
+.dot.b{background:var(--blue)}.dot.p{background:var(--pink)}.dot.v{background:var(--purple)}.dot.k{background:var(--ink)}
+
+main.page{margin-left:216px;padding:28px 28px 70px 6px;max-width:980px}
+
+/* 大きな色面ブロック：上辺だけ大きく丸い */
+.block{border-radius:56px 56px 28px 28px;padding:44px 40px 40px 76px;position:relative;margin-bottom:26px;overflow:hidden}
+.block .vlabel{position:absolute;left:26px;top:52px;writing-mode:vertical-rl;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;letter-spacing:.28em}
+.block .head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.block h2{font-size:clamp(26px,4.5vw,36px);line-height:1.25}
+.block .cnt{font-weight:900;font-size:13px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;margin-bottom:6px}
+.block .sub{color:#5d564a;font-weight:700;font-size:14px;margin-bottom:22px}
+
+.hero{background:#fbe9b7}
+.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.3}
+.hero .date{font-weight:700;color:#6b5f45;font-size:13px;margin-top:6px}
+.duebubble{background:#fff;border-radius:26px;padding:20px 22px;margin-top:26px;position:relative;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.duebubble::before{content:"";position:absolute;left:34px;top:-11px;border:6px solid transparent;border-bottom:12px solid #fff;border-top:0}
+.duebubble label{font-weight:900;font-size:15px}
+.duebubble input[type=date]{font:inherit;font-weight:700;border:1.5px solid #d8cdb2;border-radius:999px;padding:9px 16px;background:var(--cream);color:var(--ink)}
+.count{margin-left:auto;text-align:right}
+.count b{font-family:"Zen Maru Gothic",sans-serif;font-size:30px;color:#c96a00;line-height:1.2}
+.count small{display:block;color:var(--sub);font-size:12.5px;font-weight:700}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.sum{background:#fff;border-radius:26px;padding:18px 20px}
+.sum small{display:block;font-size:12.5px;font-weight:900;color:var(--sub)}
+.sum b{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(22px,3.6vw,32px);line-height:1.35}
+
+/* 制度：白い吹き出し行 */
+.items{display:grid;gap:16px}
+.item{background:#fff;border-radius:26px;padding:22px 24px;position:relative}
+.item::before{content:"";position:absolute;left:-9px;top:34px;border:6px solid transparent;border-right:12px solid #fff;border-left:0}
+.item.done{opacity:.55}
+.item .top{display:flex;gap:14px;align-items:flex-start}
+.amt{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;padding:6px}
+.amt b{font-family:"Zen Maru Gothic",sans-serif;font-size:16.5px;line-height:1.25;display:block}
+.amt small{font-size:10px;font-weight:900;line-height:1.3}
+.item h3{font-size:18px;line-height:1.45;padding-top:4px}
+.who{display:inline-block;font-size:11.5px;font-weight:900;border:1.5px solid currentColor;border-radius:999px;padding:1px 10px;margin-bottom:6px}
+.item p{font-size:14.5px;color:#403a31;margin-top:10px}
+.meta{margin-top:12px;display:grid;gap:3px;font-size:13.5px;color:#5d564a}
+.meta b{color:var(--ink)}
+.meta .deadline{color:#c0392b;font-weight:900}
+.foot{margin-top:14px;padding-top:12px;border-top:1.5px dotted #e0d5ba;display:flex;align-items:center;gap:12px;font-size:13.5px}
+.foot a{font-weight:900;text-decoration:none}
+.check{margin-left:auto;display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:900;color:var(--sub);user-select:none}
+.check input{width:21px;height:21px;accent-color:var(--green);cursor:pointer}
+
+/* ステージ色 */
+.b-ninshin{background:#fbeec0}.b-ninshin .vlabel,.b-ninshin h2{color:#8a6400}.b-ninshin .amt{background:var(--yellow);color:#5c4300}.b-ninshin .who{color:#8a6400}
+.b-shussan{background:#fde3cf}.b-shussan .vlabel,.b-shussan h2{color:#b3540e}.b-shussan .amt{background:var(--orange)}.b-shussan .who{color:#b3540e}
+.b-zero{background:#dcf0df}.b-zero .vlabel,.b-zero h2{color:#2f6b3e}.b-zero .amt{background:var(--green)}.b-zero .who{color:#2f6b3e}
+.b-ichi{background:#d9ecf8}.b-ichi .vlabel,.b-ichi h2{color:#2563a8}.b-ichi .amt{background:var(--blue)}.b-ichi .who{color:#2563a8}
+.b-zutto{background:#f9e0ec}.b-zutto .vlabel,.b-zutto h2{color:#a63d72}.b-zutto .amt{background:var(--pink)}.b-zutto .who{color:#a63d72}
+.b-calc{background:#e6e1f7}.b-calc .vlabel,.b-calc h2{color:#57489c}
+.b-tasks{background:#efe9da}.b-tasks .vlabel,.b-tasks h2{color:#6b5f45}
+
+/* 計算 */
+.calc{background:#fff;border-radius:26px;padding:24px;margin-bottom:16px}
+.calc h3{font-size:19px;margin-bottom:4px}
+.calc>p{color:var(--sub);font-size:13.5px;font-weight:700;margin-bottom:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:13px;font-weight:900;margin-bottom:5px}
+.field .in{display:flex;align-items:center;gap:7px}
+.field input{width:100%;font:inherit;font-weight:700;border:1.5px solid #ddd2e8;border-radius:999px;padding:10px 16px;background:#faf8ff;color:var(--ink)}
+.field span{color:var(--sub);font-size:13px;flex:none;font-weight:700}
+.result{margin-top:18px;background:#f4f1fc;border-radius:20px;padding:16px 18px;font-size:14.5px;display:grid;gap:5px}
+.result .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.result .row span:first-child{color:#5d564a;font-weight:700}
+.result .total{font-family:"Zen Maru Gothic",sans-serif;font-size:23px;color:#57489c}
+.note{font-size:12.5px;color:var(--sub);margin-top:10px;font-weight:700}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:82px 1fr 92px;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.bar .track{height:16px;background:#e9e2f5;border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;background:var(--purple);border-radius:999px}
 .bar b{text-align:right}
-/* checklist */
-.tasks{display:grid;gap:10px}
-.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+
+/* やること：吹き出し行、罫線なし */
+.tasks{display:grid;gap:14px}
+.task{background:#fff;border-radius:26px;padding:18px 22px;position:relative;display:flex;gap:14px;align-items:flex-start}
+.task::before{content:"";position:absolute;left:-9px;top:26px;border:6px solid transparent;border-right:12px solid #fff;border-left:0}
 .task.done{opacity:.55}
 .task.done .t{text-decoration:line-through}
-.task input{width:21px;height:21px;accent-color:var(--green);flex:none;margin-top:2px;cursor:pointer}
-.task .t{font-weight:700}
-.task p{font-size:13.5px;color:var(--sub)}
-.task .date{margin-left:auto;flex:none;text-align:right;font-size:12.5px;color:var(--sub)}
-.task .date b{display:block;color:var(--accent);font-size:14px}
-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--sub);font-size:12.5px;display:grid;gap:6px}
+.task input{width:23px;height:23px;accent-color:var(--green);flex:none;margin-top:3px;cursor:pointer}
+.task .t{font-weight:900;font-size:16px}
+.task p{font-size:13.5px;color:#5d564a}
+.task .date{margin-left:auto;flex:none;text-align:right;font-size:12.5px;color:var(--sub);font-weight:700}
+.task .date b{display:block;color:#c0392b;font-size:14px}
+footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px}
 
-/* v2: Behance型 — 大小コントラスト / 数字主役 / 番号セクション */
-.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;align-items:center;padding:56px 0 10px}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:36px}}
-.hero h1{font-size:clamp(44px,9vw,76px);letter-spacing:.01em}
-.hero .kicker{font-size:11px}
-.duebox{flex-direction:column;align-items:stretch;gap:10px;border:none;border-radius:26px;padding:24px;transform:rotate(-1.2deg);box-shadow:0 24px 48px rgba(28,26,23,.13)}
-.due-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;letter-spacing:.24em;color:var(--sub)}
-.due-head .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
-.duebox .count{margin:4px 0 0;text-align:left}
-.duebox .count b{font-size:44px;line-height:1.1}
-.marquee{overflow:hidden;border-block:1.5px solid var(--ink);margin:34px 0 4px;padding:9px 0}
-.marquee-in{display:flex;gap:0;white-space:nowrap;width:max-content;animation:slide 36s linear infinite;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px}
-.marquee-in span{padding:0 14px}
-.marquee-in i{color:var(--accent);font-style:normal}
-@keyframes slide{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marquee-in{animation:none}}
-.summary{grid-template-columns:1.25fr 1fr 1fr;gap:14px}
-.sum{border-radius:26px;padding:24px 22px;box-shadow:0 18px 36px rgba(28,26,23,.12)}
-.sum b{font-size:clamp(30px,5.4vw,44px)}
-.sum small{letter-spacing:.18em;font-size:11px}
-.sec-head{align-items:flex-end;border-bottom:none;margin-bottom:20px;gap:16px}
-.sec-head .num{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:52px;line-height:.9;color:transparent;-webkit-text-stroke:1.8px var(--ink)}
-.sec-head h2{font-size:30px;line-height:1.15}
-.sec-head .when{background:var(--accent);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px}
-.card{border:none;border-radius:24px;padding:22px;box-shadow:0 10px 28px rgba(28,26,23,.07);transition:transform .18s ease,box-shadow .18s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(28,26,23,.11)}
-.card h3{font-size:18px}
-.stamp{border:none;transform:none;text-align:right;padding:0;color:var(--ink)}
-.stamp b{font-size:25px;letter-spacing:-.01em}
-.stamp small{color:var(--accent);letter-spacing:.1em}
-.stamp.plain{color:var(--sub)}
-.tag{padding:3px 11px}
-.calc{border:none;border-radius:26px;padding:26px;box-shadow:0 10px 28px rgba(28,26,23,.07)}
-.calc h3{font-size:23px}
-.task{border:none;border-radius:18px;box-shadow:0 6px 18px rgba(28,26,23,.05)}
-.pill{padding:8px 18px}
+@media(max-width:860px){
+  nav.side{left:0;right:0;top:0;transform:none;width:auto;border:none;border-bottom:1.5px solid var(--ink);border-radius:0;flex-direction:row;align-items:center;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+  nav.side::-webkit-scrollbar{display:none}
+  nav.side .brand{border:none;margin:0;padding:0 6px 0 0;flex:none;font-size:16px}
+  nav.side .brand small{display:none}
+  nav.side a{flex:none;padding:5px 6px;font-size:13.5px}
+  .dot{width:22px;height:22px;font-size:11px}
+  main.page{margin-left:0;padding:76px 12px 60px}
+  .block{border-radius:40px 40px 24px 24px;padding:34px 18px 30px 34px}
+  .block .vlabel{left:10px;top:42px;font-size:15px;letter-spacing:.2em}
+  .sums{grid-template-columns:1fr}
+  .sum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .fields{grid-template-columns:1fr}
+  .amt{width:72px;height:72px}
+  .amt b{font-size:14.5px}
+  .count{margin-left:0;text-align:left}
+  footer{padding-left:34px}
+}
 </style>
 </head>
 <body>
-<header><div class="hbar">
-  <div class="logo">帖</div><b>すみだ てあて帖</b>
-  <span>2026-12-19確認</span>
-</div></header>
 
-<div class="wrap">
-  <div class="hero">
-    <div class="hero-left">
-      <h1>もらえるもの、<br><em>全部</em>ここに。</h1>
-    </div>
-    <div class="duebox">
+<nav class="side" id="sideNav">
+  <div class="brand">すみだ てあて帖<small>2026-12-19確認</small></div>
+</nav>
+
+<main class="page">
+  <section class="block hero">
+    <div class="vlabel">墨田区</div>
+    <h1>すみだ てあて帖</h1>
+    <div class="date">2026-12-19確認</div>
+    <div class="duebubble">
       <label for="due">出産予定日</label>
       <input type="date" id="due">
       <div class="count"><b id="countMain">—</b><small id="countSub">予定日を入れると逆算します</small></div>
     </div>
-  </div>
-  <div class="summary">
-    <div class="sum"><small>妊娠〜1歳の一時金・クーポン</small><b id="sumOnce">—</b></div>
-    <div class="sum"><small>18歳年度末までの手当</small><b id="sumLong">—</b></div>
-    <div class="sum"><small>手伝ってもらえる時間</small><b>288時間＋</b></div>
-  </div>
+    <div class="sums">
+      <div class="sum"><small>妊娠〜1歳の一時金・クーポン</small><b id="sumOnce">—</b></div>
+      <div class="sum"><small>18歳年度末までの手当</small><b id="sumLong">—</b></div>
+      <div class="sum"><small>手伝ってもらえる時間</small><b>288時間＋</b></div>
+    </div>
+  </section>
 
-  <nav class="stages"><div class="row" id="stageNav"></div></nav>
-  <main id="main"></main>
+  <div id="main"></div>
 
-  <section id="calc">
-    <div class="sec-head"><div class="num">06</div><h2>計算する</h2></div>
-
+  <section class="block b-calc" id="calc">
+    <div class="vlabel">計算</div>
+    <div class="head"><h2>計算</h2></div>
+    <div class="sub">いくら？</div>
     <div class="calc">
       <h3>産休・育休のお金（夫婦2人分）</h3>
       <p>67%（180日まで）→50%。両親とも14日以上休むと最初の28日分に13%上乗せ。</p>
       <div class="fields">
-        <div class="field"><label>妻の月給（総支給）</label><div class="in"><input type="number" id="wWage" inputmode="numeric" placeholder="430000"><span>円</span></div></div>
-        <div class="field"><label>妻の育休（産後休業のあと）</label><div class="in"><input type="number" id="wMonths" inputmode="numeric" placeholder="10"><span>か月</span></div></div>
-        <div class="field"><label>夫の月給（総支給）</label><div class="in"><input type="number" id="hWage" inputmode="numeric" placeholder="450000"><span>円</span></div></div>
-        <div class="field"><label>夫の育休</label><div class="in"><input type="number" id="hMonths" inputmode="numeric" placeholder="2"><span>か月</span></div></div>
-        <div class="field"><label>妻の標準報酬月額（12か月平均）</label><div class="in"><input type="number" id="wStd" inputmode="numeric" placeholder="398000"><span>円</span></div></div>
+        <div class="field"><label>妻の月給（総支給）</label><div class="in"><input type="number" id="wWage" inputmode="numeric"><span>円</span></div></div>
+        <div class="field"><label>妻の育休（産後休業のあと）</label><div class="in"><input type="number" id="wMonths" inputmode="numeric"><span>か月</span></div></div>
+        <div class="field"><label>夫の月給（総支給）</label><div class="in"><input type="number" id="hWage" inputmode="numeric"><span>円</span></div></div>
+        <div class="field"><label>夫の育休</label><div class="in"><input type="number" id="hMonths" inputmode="numeric"><span>か月</span></div></div>
+        <div class="field"><label>妻の標準報酬月額（12か月平均）</label><div class="in"><input type="number" id="wStd" inputmode="numeric"><span>円</span></div></div>
       </div>
       <div class="result" id="leaveResult"></div>
       <p class="note">概算。上限あり（毎年8月1日改定）。</p>
     </div>
-
     <div class="calc">
       <h3>児童手当＋018サポート、積み上がり</h3>
-      
       <div class="bars" id="longBars"></div>
       <p class="note" id="longNote"></p>
     </div>
   </section>
 
-  <section id="tasks">
-    <div class="sec-head"><div class="num">07</div><h2>やること帖</h2><span class="when" id="taskProgress"></span></div>
+  <section class="block b-tasks" id="tasks">
+    <div class="vlabel">やること</div>
+    <div class="head"><h2>やること</h2><span class="cnt" id="taskProgress"></span></div>
+    <div class="sub">いつまで？</div>
     <div class="tasks" id="taskList"></div>
   </section>
 
-  <footer><p>金額・条件は各カードの公式リンクで最終確認を。</p></footer>
-</div>
+  <footer><p>金額・条件は各項目の公式リンクで最終確認を。</p></footer>
+</main>
 
 <script>
 const yen = n => Math.round(n).toLocaleString('ja-JP') + '円';
@@ -221,7 +202,6 @@ const store = {
   set(k,v){ try{ localStorage.setItem('teate:'+k, JSON.stringify(v)); }catch(e){} }
 };
 
-/* ---------- data: この家に当てはまる制度だけ ---------- */
 const STAGES = [
   {id:'ninshin', label:'妊娠中', sub:'いま使えるもの'},
   {id:'shussan', label:'出産', sub:'入院〜退院まわり'},
@@ -314,24 +294,31 @@ const TASKS = [
  {id:'t11', t:'保育園の申込案内を確認', p:'2028年4月入園なら2027年秋に案内配布の見込み。園見学はその前に。', rel:'2027年秋ごろ'},
 ];
 
-/* ---------- render ---------- */
+const STAGE_COLOR = {ninshin:'y', shussan:'o', zero:'g', ichi:'b', zutto:'p'};
 const done = store.get('done', {});
-const main = document.getElementById('main');
-const nav = document.getElementById('stageNav');
-nav.innerHTML = STAGES.map(s=>`<a class="pill" href="#sec-${s.id}">${s.label}</a>`).join('')
-  + '<a class="pill" href="#calc">計算する</a><a class="pill" href="#tasks">やること帖</a>';
 
-let secNo = 0;
-for (const s of STAGES){ secNo++;
+/* 左ナビ：色分け円＋ステージ名 */
+const nav = document.getElementById('sideNav');
+nav.innerHTML += STAGES.map(s=>`<a href="#sec-${s.id}"><span class="dot ${STAGE_COLOR[s.id]}">${s.label.slice(0,1)}</span>${s.label}</a>`).join('')
+  + '<a href="#calc"><span class="dot v">計</span>計算</a>'
+  + '<a href="#tasks"><span class="dot k">済</span>やること</a>';
+
+/* ステージごとの色面ブロック */
+const main = document.getElementById('main');
+for (const s of STAGES){
   const items = PROGRAMS.filter(p=>p.stage===s.id);
   const sec = document.createElement('section');
+  sec.className = 'block b-'+s.id;
   sec.id = 'sec-'+s.id;
-  sec.innerHTML = `<div class="sec-head"><div class="num">0${secNo}</div><h2>${s.label}</h2><span>${s.sub}</span><span class="when">${items.length}件</span></div>
-    <div class="grid">${items.map(p=>{
-      const id = p.name;
-      return `<article class="card ${done[id]?'done':''}" data-id="${id}">
-        <div class="top"><span class="tag ${p.who}">${WHO[p.who]}</span><h3>${p.name}</h3>
-        <div class="stamp ${p.plain?'plain':''}"><b>${p.amount}</b><small>${p.sub||''}</small></div></div>
+  sec.innerHTML = `<div class="vlabel">${s.label}</div>
+    <div class="head"><h2>${s.label}</h2><span class="cnt">${items.length}件</span></div>
+    <div class="sub">${s.sub}</div>
+    <div class="items">${items.map(p=>`
+      <article class="item ${done[p.name]?'done':''}" data-id="${p.name}">
+        <div class="top">
+          <div class="amt"><b>${p.amount}</b><small>${p.sub||''}</small></div>
+          <div><span class="who">${WHO[p.who]}</span><h3>${p.name}</h3></div>
+        </div>
         <p>${p.body}</p>
         <div class="meta">
           <span><b>いつ</b>　${p.when}</span>
@@ -339,8 +326,8 @@ for (const s of STAGES){ secNo++;
           ${p.deadline?`<span class="deadline">期限　${p.deadline}</span>`:''}
         </div>
         <div class="foot"><a href="${p.url}" target="_blank" rel="noopener">公式ページ ↗</a>
-        <label class="check"><input type="checkbox" data-check="${id}" ${done[id]?'checked':''}>済んだ</label></div>
-      </article>`;}).join('')}</div>`;
+        <label class="check"><input type="checkbox" data-check="${p.name}" ${done[p.name]?'checked':''}>済んだ</label></div>
+      </article>`).join('')}</div>`;
   main.appendChild(sec);
 }
 document.addEventListener('change', e=>{
@@ -352,15 +339,12 @@ document.addEventListener('change', e=>{
   renderTasks();
 });
 
-/* summary totals (computed from data) */
 const onceTotal = PROGRAMS.reduce((a,p)=>a+(p.once||0),0);
 document.getElementById('sumOnce').textContent = man(onceTotal);
 
-/* long-term: 児童手当 + 018, birth month from due date (default 2027-05) */
 function longTerm(due){
-  const birth = due ? new Date(due) : new Date(2027,4,23);
-  // months from month after birth to March after 18th birthday
-  const endY = birth.getFullYear()+18 + (birth.getMonth()>=3 ? 1 : 0); // March of fiscal year turning 18
+  const birth = due ? new Date(due) : new Date();
+  const endY = birth.getFullYear()+18 + (birth.getMonth()>=3 ? 1 : 0);
   const months = (endY - birth.getFullYear())*12 + (3 - (birth.getMonth()+1));
   const jido = 15000*Math.min(36,months) + 10000*Math.max(0,months-36);
   const zero18 = 5000*months;
@@ -381,7 +365,6 @@ function renderLong(due){
     `内訳（概算）: 児童手当 15,000円×36か月＋10,000円×${Math.max(0,L.months-36)}か月＝${yen(L.jido)}、018サポート 5,000円×${L.months}か月＝${yen(L.zero18)}。支給開始月や制度変更で前後します。`;
 }
 
-/* due date + countdown */
 const dueInput = document.getElementById('due');
 dueInput.value = store.get('due','');
 function fmtDate(d){ return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`; }
@@ -402,7 +385,6 @@ function renderDue(){
 }
 dueInput.addEventListener('change', renderDue);
 
-/* tasks */
 function renderTasks(){
   const v = dueInput.value;
   const due = v ? new Date(v+'T00:00:00') : null;
@@ -421,8 +403,7 @@ function renderTasks(){
   document.getElementById('taskProgress').textContent = `${n}/${TASKS.length} 済み`;
 }
 
-/* leave calculator */
-const CAP_DAILY = 16540; // 休業開始時賃金日額の上限（2026-08-01時点、毎年改定）
+const CAP_DAILY = 16540;
 function leaveBenefit(wage, months, bothLong){
   if(!wage || !months) return null;
   const daily = Math.min(wage/30, CAP_DAILY);
@@ -447,7 +428,7 @@ function renderLeave(){
   const std = num('wStd');
   const shussan = std ? std/30*(2/3)*98 : 0;
   const el = document.getElementById('leaveResult');
-  if(!w && !h && !shussan){ el.innerHTML = '<span style="color:var(--sub)">月給と育休の月数を入れると計算します。</span>'; return; }
+  if(!w && !h && !shussan){ el.innerHTML = '<span style="color:var(--sub);font-weight:700">月給と育休の月数を入れると計算します。</span>'; return; }
   const rows = [];
   if(shussan) rows.push(['出産手当金（産前42日＋産後56日）', yen(shussan)]);
   if(w) rows.push([`妻の育児休業給付金（${w.days}日分）`, yen(w.base) + (w.bonus?` ＋上乗せ ${yen(w.bonus)}`:'')]);
