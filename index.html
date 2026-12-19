@@ -147,6 +147,16 @@ main.page{margin-left:216px;padding:28px 28px 70px 6px;max-width:980px}
 .cal-grid .day .ev.due{color:var(--green)}
 #icsBtn{font:inherit;font-weight:900;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;margin-top:16px}
 @media(max-width:640px){.cal-grid .day{min-height:52px;padding:6px;border-radius:12px}.cal-grid .day .ev{font-size:9.5px}}
+
+.b-money{background:#f7ecd2}.b-health{background:#e7eef7}.b-contact{background:#f3e4ec}.b-bag{background:#efe9da}
+.money-big{font-size:clamp(34px,7vw,52px);font-weight:900;line-height:1.1}
+.rows{display:grid;gap:12px}
+.row{background:#fff;border-radius:22px;padding:16px 20px;display:flex;gap:14px;align-items:baseline}
+.row b{flex:none}
+.row .r{margin-left:auto;text-align:right;font-weight:900;flex:none}
+.contact-grid{display:grid;gap:12px}
+.contact-grid label{font-weight:900;font-size:14px;display:grid;gap:6px}
+.contact-grid input{font:inherit;padding:13px 16px;border:1.5px solid var(--ink);border-radius:16px;background:#fff}
 footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px}
 
 @media(max-width:860px){
@@ -224,6 +234,32 @@ footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px
     <div class="head"><h2>やること</h2><span class="cnt" id="taskProgress"></span></div>
     <div class="sub">いつまで？</div>
     <div class="tasks" id="taskList"></div>
+  </section>
+
+  <section class="block b-money" id="money">
+    <div class="vlabel">お金</div>
+    <div class="head"><h2>もらったお金</h2></div>
+    <div class="money-big" id="moneyGot">0円</div>
+    <p id="moneyLeft" style="font-weight:700"></p>
+    <div class="rows" id="moneyRows"></div>
+  </section>
+
+  <section class="block b-health" id="health">
+    <div class="vlabel">健診</div>
+    <div class="head"><h2>健診・予防接種</h2></div>
+    <div class="rows" id="healthRows"></div>
+  </section>
+
+  <section class="block b-contact" id="contact">
+    <div class="vlabel">連絡先</div>
+    <div class="head"><h2>連絡先</h2></div>
+    <div class="contact-grid" id="contactGrid"></div>
+  </section>
+
+  <section class="block b-bag" id="bag">
+    <div class="vlabel">持ち物</div>
+    <div class="head"><h2>入院バッグ</h2><span class="cnt" id="bagProgress"></span></div>
+    <div class="tasks" id="bagList"></div>
   </section>
 
   <section class="block b-cal" id="cal">
@@ -351,6 +387,10 @@ const nav = document.getElementById('sideNav');
 nav.innerHTML += STAGES.map(s=>`<a href="#sec-${s.id}"><span class="dot ${STAGE_COLOR[s.id]}">${s.label.slice(0,1)}</span>${s.label}</a>`).join('')
   + '<a href="#calc"><span class="dot v">計</span>計算</a>'
   + '<a href="#tasks"><span class="dot k">済</span>やること</a>'
+  + '<a href="#money"><span class="dot y">円</span>お金</a>'
+  + '<a href="#health"><span class="dot b">健</span>健診</a>'
+  + '<a href="#contact"><span class="dot p">電</span>連絡先</a>'
+  + '<a href="#bag"><span class="dot k">鞄</span>持ち物</a>'
   + '<a href="#cal"><span class="dot g">暦</span>カレンダー</a>'
   + '<a href="#news"><span class="dot b">新</span>ニュース</a>';
 
@@ -387,7 +427,7 @@ document.addEventListener('change', e=>{
   done[id] = e.target.checked; store.set('done', done);
   const card = document.querySelector(`[data-id="${CSS.escape(id)}"]`);
   if(card) card.classList.toggle('done', e.target.checked);
-  renderTasks();
+  renderTasks(); renderMoney(); renderBag(); renderNext();
 });
 
 const onceTotal = PROGRAMS.reduce((a,p)=>a+(p.once||0),0);
@@ -471,7 +511,54 @@ document.getElementById('icsBtn').addEventListener('click',()=>{
   a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   a.download='teate.ics'; a.click(); URL.revokeObjectURL(a.href);
 });
-renderDue(); renderNext(); renderCal(); });
+
+// もらったお金
+function renderMoney(){
+  const items = PROGRAMS.filter(p=>p.once>0);
+  const got = items.filter(p=>done[p.name]).reduce((a,p)=>a+p.once,0);
+  const total = items.reduce((a,p)=>a+p.once,0);
+  document.getElementById('moneyGot').textContent = yen(got);
+  document.getElementById('moneyLeft').textContent = 'あと ' + yen(total-got) + '（一時金・クーポン合計 ' + yen(total) + '）';
+  document.getElementById('moneyRows').innerHTML = items.map(p=>
+    `<div class="row" style="${done[p.name]?'':'opacity:.55'}"><b>${done[p.name]?'済':'未'}</b><span>${p.name}</span><span class="r">${yen(p.once)}</span></div>`).join('');
+}
+// 健診・予防接種（予定日から計算）
+const HEALTH = [
+  {m:0, t:'出生直後', p:'B型肝炎（任意）・ビタミンK'},
+  {m:1, t:'1か月健診', p:'産院で受診'},
+  {m:2, t:'生後2か月', p:'5種混合・肺炎球菌・B型肝炎・ロタウイルスの1回目'},
+  {m:3, t:'3〜4か月健診', p:'区の健診。予防接種2回目ごろ'},
+  {m:5, t:'生後5〜6か月', p:'BCG（5〜8か月が標準）'},
+  {m:6, t:'6〜7か月健診', p:'区の健診'},
+  {m:9, t:'9〜10か月健診', p:'区の健診'},
+  {m:12, t:'1歳', p:'麻しん風しん・水痘・おたふく（任意）・肺炎球菌追加'},
+  {m:18, t:'1歳6か月健診', p:'区の健診。5種混合の追加接種もこの頃'},
+  {m:36, t:'3歳児健診', p:'区の健診。日本脳炎は3歳から'},
+];
+function renderHealth(){
+  const due = dueInput.value ? new Date(dueInput.value+'T00:00:00') : null;
+  document.getElementById('healthRows').innerHTML = HEALTH.map(h=>{
+    let when = h.t;
+    if(due){ const d=new Date(due); d.setMonth(d.getMonth()+h.m);
+      when = d.toLocaleDateString('ja-JP',{year:'numeric',month:'numeric'}) + 'ごろ'; }
+    return `<div class="row"><b>${h.t}</b><span>${h.p}</span><span class="r">${when}</span></div>`;
+  }).join('');
+}
+// 連絡先（端末内保存）
+const CONTACTS = [['hospital','産院'],['hospitalTel','産院の電話'],['ward','区役所・保健センター'],['wardTel','その電話'],['company','会社の窓口'],['emergency','緊急連絡先']];
+document.getElementById('contactGrid').innerHTML = CONTACTS.map(([id,label])=>
+  `<label>${label}<input id="c-${id}" value="${(store.get('contact',{})[id]||'').replace(/"/g,'&quot;')}"></label>`).join('');
+document.getElementById('contactGrid').addEventListener('input', e=>{
+  const c = store.get('contact',{}); c[e.target.id.slice(2)] = e.target.value; store.set('contact', c);
+});
+// 入院バッグ
+const BAG = ['母子手帳','保険証・診察券','入院申込書・同意書','パジャマ（前開き）','産褥ショーツ','授乳ブラ','ナプキン（夜用）','タオル・バスタオル','洗面用具・歯ブラシ','スリッパ','飲み物・ストローキャップ','軽食・ゼリー飲料','スマホ充電器','退院時の服（母）','退院時の服（子）','おくるみ','現金・カード'];
+function renderBag(){
+  document.getElementById('bagList').innerHTML = BAG.map((t,i)=>
+    `<div class="task ${done['bag'+i]?'done':''}"><input type="checkbox" data-check="bag${i}" ${done['bag'+i]?'checked':''}><div class="t">${t}</div></div>`).join('');
+  document.getElementById('bagProgress').textContent = BAG.filter((_,i)=>done['bag'+i]).length + ' / ' + BAG.length;
+}
+renderDue(); renderNext(); renderCal(); renderMoney(); renderHealth(); renderBag(); });
 
 function renderTasks(){
   const v = dueInput.value;
