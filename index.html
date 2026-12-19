@@ -132,6 +132,21 @@ main.page{margin-left:216px;padding:28px 28px 70px 6px;max-width:980px}
 .next .n b{color:#c0392b;flex:none}
 .next .n span{font-weight:900}
 #shareBtn{font:inherit;font-weight:900;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer}
+
+/* カレンダー */
+.b-cal{background:#e9f2e4}
+.cal-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cal-head b{font-size:20px}
+.cal-head button{font:inherit;font-weight:900;background:#fff;border:1.5px solid var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-grid .dow{text-align:center;font-size:12px;font-weight:900;color:var(--sub);padding:4px 0}
+.cal-grid .day{background:#fff;border-radius:16px;min-height:64px;padding:8px;font-size:13px;font-weight:700;position:relative}
+.cal-grid .day.out{opacity:.35}
+.cal-grid .day.today{outline:2.5px solid var(--green)}
+.cal-grid .day .ev{display:block;font-size:10.5px;line-height:1.35;color:#c0392b;font-weight:900;margin-top:3px}
+.cal-grid .day .ev.due{color:var(--green)}
+#icsBtn{font:inherit;font-weight:900;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;margin-top:16px}
+@media(max-width:640px){.cal-grid .day{min-height:52px;padding:6px;border-radius:12px}.cal-grid .day .ev{font-size:9.5px}}
 footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px}
 
 @media(max-width:860px){
@@ -209,6 +224,14 @@ footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px
     <div class="head"><h2>やること</h2><span class="cnt" id="taskProgress"></span></div>
     <div class="sub">いつまで？</div>
     <div class="tasks" id="taskList"></div>
+  </section>
+
+  <section class="block b-cal" id="cal">
+    <div class="vlabel">カレンダー</div>
+    <div class="head"><h2>カレンダー</h2></div>
+    <div class="cal-head"><button id="calPrev" type="button">‹</button><b id="calTitle"></b><button id="calNext" type="button">›</button></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <button id="icsBtn" type="button">iPhoneのカレンダーに入れる</button>
   </section>
 
   <section class="block b-news" id="news">
@@ -328,6 +351,7 @@ const nav = document.getElementById('sideNav');
 nav.innerHTML += STAGES.map(s=>`<a href="#sec-${s.id}"><span class="dot ${STAGE_COLOR[s.id]}">${s.label.slice(0,1)}</span>${s.label}</a>`).join('')
   + '<a href="#calc"><span class="dot v">計</span>計算</a>'
   + '<a href="#tasks"><span class="dot k">済</span>やること</a>'
+  + '<a href="#cal"><span class="dot g">暦</span>カレンダー</a>'
   + '<a href="#news"><span class="dot b">新</span>ニュース</a>';
 
 /* ステージごとの色面ブロック */
@@ -410,7 +434,44 @@ function renderDue(){
   renderLong(v);
   renderTasks();
 }
-dueInput.addEventListener('change', ()=>{ renderDue(); renderNext(); });
+dueInput.addEventListener('change', ()=>{ 
+// カレンダー
+let calCursor = new Date(); calCursor.setDate(1);
+function calEvents(){
+  if(!dueInput.value) return [];
+  const due = new Date(dueInput.value+'T00:00:00');
+  const ev = [{d:due, t:'出産予定日', cls:'due'}];
+  for(const t of TASKS){ if(t.days!==undefined){ const d=new Date(due); d.setDate(d.getDate()+t.days); ev.push({d, t:t.t}); } }
+  const one = new Date(due); one.setFullYear(one.getFullYear()+1); ev.push({d:one, t:'1歳の誕生日'});
+  return ev;
+}
+function renderCal(){
+  const y=calCursor.getFullYear(), m=calCursor.getMonth();
+  document.getElementById('calTitle').textContent = y+'年'+(m+1)+'月';
+  const first=new Date(y,m,1), start=new Date(y,m,1-first.getDay());
+  const today=new Date(); today.setHours(0,0,0,0);
+  const evs=calEvents();
+  let html=['日','月','火','水','木','金','土'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<42;i++){
+    const d=new Date(start); d.setDate(start.getDate()+i);
+    const dayEvs=evs.filter(e=>e.d.getFullYear()===d.getFullYear()&&e.d.getMonth()===d.getMonth()&&e.d.getDate()===d.getDate());
+    html+=`<div class="day${d.getMonth()!==m?' out':''}${d.getTime()===today.getTime()?' today':''}">${d.getDate()}${dayEvs.map(e=>`<span class="ev ${e.cls||''}">${e.t}</span>`).join('')}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML=html;
+}
+document.getElementById('calPrev').addEventListener('click',()=>{calCursor.setMonth(calCursor.getMonth()-1);renderCal();});
+document.getElementById('calNext').addEventListener('click',()=>{calCursor.setMonth(calCursor.getMonth()+1);renderCal();});
+document.getElementById('icsBtn').addEventListener('click',()=>{
+  const evs=calEvents(); if(!evs.length){ alert('先に出産予定日を入れて'); return; }
+  const fmt=d=>d.toISOString().slice(0,10).replace(/-/g,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sumida-teate//JA',
+    ...evs.flatMap((e,i)=>['BEGIN:VEVENT','UID:teate-'+i+'@sumida-teate','DTSTART;VALUE=DATE:'+fmt(e.d),'SUMMARY:'+e.t,'END:VEVENT']),
+    'END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download='teate.ics'; a.click(); URL.revokeObjectURL(a.href);
+});
+renderDue(); renderNext(); renderCal(); });
 
 function renderTasks(){
   const v = dueInput.value;
