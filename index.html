@@ -157,6 +157,13 @@ main.page{margin-left:216px;padding:28px 28px 70px 6px;max-width:980px}
 .contact-grid{display:grid;gap:12px}
 .contact-grid label{font-weight:900;font-size:14px;display:grid;gap:6px}
 .contact-grid input{font:inherit;padding:13px 16px;border:1.5px solid var(--ink);border-radius:16px;background:#fff}
+
+/* ページ分け */
+main.page .block{display:none}
+main.page .block.active{display:block}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:22px 0}
+.menu a{background:#fff;border-radius:22px;padding:18px;text-decoration:none;color:var(--ink);font-weight:900;font-size:17px;display:flex;align-items:center;gap:10px}
+.menu a:active{transform:scale(.98)}
 footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px}
 
 @media(max-width:860px){
@@ -186,7 +193,7 @@ footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px
 </nav>
 
 <main class="page">
-  <section class="block hero">
+  <section class="block hero" id="home">
     <div class="vlabel">墨田区</div>
     <h1>すみだ てあて帖</h1>
     <div class="date">2026-12-19確認</div>
@@ -196,6 +203,7 @@ footer{color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 10px 0 76px
       <div class="count"><b id="countMain">—</b><small id="countSub">予定日を入れると逆算します</small></div>
     </div>
     <div class="next" id="nextBox"></div>
+    <div class="menu" id="menu"></div>
     <div class="sums">
       <div class="sum"><small>妊娠〜1歳の一時金・クーポン</small><b id="sumOnce">—</b></div>
       <div class="sum"><small>18歳年度末までの手当</small><b id="sumLong">—</b></div>
@@ -646,6 +654,24 @@ function renderBag(){
 
 renderDue(); renderNext(); renderCal(); renderMoney(); renderHealth(); renderBag();
 renderLeave();
+
+// ページ分け（ハッシュで1画面ずつ）
+const PAGES = [
+  ['sec-ninshin','妊娠中','y','妊'],['sec-shussan','出産','o','産'],['sec-zero','0歳','g','0'],
+  ['sec-ichi','1〜2歳','b','1'],['sec-zutto','ずっと','p','ず'],['calc','計算','v','計'],
+  ['tasks','やること','k','済'],['money','お金','y','円'],['health','健診','b','健'],
+  ['contact','連絡先','p','電'],['bag','持ち物','k','鞄'],['cal','カレンダー','g','暦'],['news','ニュース','b','新'],
+];
+document.getElementById('menu').innerHTML = PAGES.map(([id,label,c,ch])=>
+  `<a href="#${id}"><span class="dot ${c}">${ch}</span>${label}</a>`).join('');
+function showPage(){
+  let id = location.hash.slice(1);
+  if(!id || id.startsWith('s=') || !document.getElementById(id)) id = 'home';
+  document.querySelectorAll('main.page .block').forEach(b=>b.classList.toggle('active', b.id===id));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', showPage);
+showPage();
 
 fetch('news.json').then(r=>r.json()).then(d=>{
   const fmt = iso => iso ? new Date(iso).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'}) : '';
